@@ -5,6 +5,10 @@ User-facing changes to Ranked Magazine are listed here by version.
 ## 0.1.46 · Unreleased
 
 - Preserved PNG logo transparency in the footer by using the original image.
+- Removed repeated post titles from the article HTML and lowered other article headings from H1 to H2.
+- Removed duplicate featured images from the post body while keeping captions and other photos.
+- Added an option to open images linked to image files in the article lightbox.
+- Limited compact header logos to their intended size independently of full header logo styles.
 
 ## [0.1.45][release-0145] · 2026-12-14
 

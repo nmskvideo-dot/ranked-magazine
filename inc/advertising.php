@@ -132,9 +132,12 @@ if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
 	}
 }
 
-function ranked_magazine_the_article_content() {
+function ranked_magazine_the_article_content( $image_id = 0, $full_url = '' ) {
 	$ad = ranked_magazine_visible_ad( 'within_content' );
-	if ( ! $ad || ! class_exists( 'Ranked_Magazine_Ad_Paragraphs' ) ) {
+	$insert_ad          = $ad && class_exists( 'Ranked_Magazine_Ad_Paragraphs' );
+	$normalize_headings = is_singular( 'post' ) && ! post_password_required() && class_exists( 'Ranked_Magazine_Article_Headings' );
+	$remove_cover       = $image_id && $full_url && class_exists( 'Ranked_Magazine_Article_Images' );
+	if ( ! $insert_ad && ! $normalize_headings && ! $remove_cover ) {
 		the_content();
 		return;
 	}
@@ -142,7 +145,20 @@ function ranked_magazine_the_article_content() {
 	ob_start();
 	the_content();
 	$content = ob_get_clean();
-	$paragraphs = new Ranked_Magazine_Ad_Paragraphs( $content );
-	$offset = $paragraphs->end_of_paragraph( $ad['paragraph'] );
-	echo null === $offset ? $content : substr_replace( $content, ranked_magazine_ad_markup( $ad ), $offset, 0 );
+	if ( $normalize_headings && false !== stripos( $content, '<h1' ) ) {
+		$headings = new Ranked_Magazine_Article_Headings( $content );
+		$content  = $headings->normalize( $content, ranked_magazine_story_title( get_post() ) );
+	}
+	if ( $remove_cover && false !== stripos( $content, '<img' ) ) {
+		$images  = new Ranked_Magazine_Article_Images( $content );
+		$content = $images->without_featured_image( $content, $image_id, $full_url );
+	}
+	if ( $insert_ad ) {
+		$paragraphs = new Ranked_Magazine_Ad_Paragraphs( $content );
+		$offset     = $paragraphs->end_of_paragraph( $ad['paragraph'] );
+		if ( null !== $offset ) {
+			$content = substr_replace( $content, ranked_magazine_ad_markup( $ad ), $offset, 0 );
+		}
+	}
+	echo $content;
 }

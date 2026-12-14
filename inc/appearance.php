@@ -30,6 +30,7 @@ function ranked_magazine_sanitize_appearance( $input ) {
 		'scroll_top'           => in_array( $input['scroll_top'] ?? true, array( true, 1, '1' ), true ),
 		'continuous_reading'   => in_array( $input['continuous_reading'] ?? false, array( true, 1, '1' ), true ),
 		'continuous_reading_limit' => in_array( $reading_limit, RANKED_MAGAZINE_READING_LIMITS, true ) ? $reading_limit : 20,
+		'linked_image_lightbox' => in_array( $input['linked_image_lightbox'] ?? false, array( true, 1, '1' ), true ),
 	);
 	$typography               = $input['typography'] ?? '';
 	$appearance['typography'] = is_string( $typography ) && isset( ranked_magazine_font_pairs()[ $typography ] ) ? $typography : 'system';
@@ -311,6 +312,16 @@ function ranked_magazine_appearance_page() {
 							<input type="hidden" name="ranked_magazine_appearance[scroll_top]" value="0">
 							<input type="checkbox" name="ranked_magazine_appearance[scroll_top]" value="1" <?php checked( $appearance['scroll_top'] ); ?>>
 							<?php esc_html_e( 'Show the Back to top button after scrolling down', 'ranked-magazine' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ranked-magazine-linked-image-lightbox"><?php esc_html_e( 'Linked images', 'ranked-magazine' ); ?></label></th>
+					<td>
+						<input type="hidden" name="ranked_magazine_appearance[linked_image_lightbox]" value="0">
+						<label>
+							<input type="checkbox" id="ranked-magazine-linked-image-lightbox" name="ranked_magazine_appearance[linked_image_lightbox]" value="1" <?php checked( $appearance['linked_image_lightbox'] ); ?>>
+							<?php esc_html_e( 'Open links to image files in a lightbox', 'ranked-magazine' ); ?>
 						</label>
 					</td>
 				</tr>

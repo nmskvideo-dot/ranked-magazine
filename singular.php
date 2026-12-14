@@ -12,6 +12,14 @@ $continuous_reading = ranked_magazine_continuous_reading();
 				<?php
 				the_post();
 				$unlocked = ! post_password_required();
+				$image_id = $article_view && $unlocked ? get_post_thumbnail_id() : 0;
+				$full_url = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
+				$preview  = $full_url ? wp_get_attachment_image(
+					$image_id,
+					'medium',
+					false,
+					array( 'sizes' => '(max-width: 600px) calc(100vw - 32px), (max-width: 860px) 42vw, 320px' )
+				) : '';
 				?>
 				<article <?php post_class( 'magazine-article' ); ?><?php if ( $continuous_reading ) : ?> data-continuous-article="<?php echo esc_attr( get_the_ID() ); ?>"<?php endif; ?>>
 					<header class="magazine-article-header">
@@ -23,10 +31,10 @@ $continuous_reading = ranked_magazine_continuous_reading();
 						<figure class="magazine-article-image"><?php the_post_thumbnail( 'large' ); ?></figure>
 					<?php endif; ?>
 					<div class="magazine-content<?php echo $article_view && $unlocked ? ' magazine-story-content' : ''; ?>">
-						<?php if ( $article_view && has_post_thumbnail() && $unlocked ) : ?>
-							<?php get_template_part( 'template-parts/single-image' ); ?>
+						<?php if ( $preview ) : ?>
+							<?php get_template_part( 'template-parts/single-image', null, array( 'preview' => $preview, 'full_url' => $full_url ) ); ?>
 						<?php endif; ?>
-						<?php ranked_magazine_the_article_content(); ?>
+						<?php ranked_magazine_the_article_content( $preview && is_singular( 'post' ) ? $image_id : 0, $full_url ); ?>
 						<?php wp_link_pages(); ?>
 					</div>
 					<?php ranked_magazine_article_ad( 'below_content' ); ?>
@@ -51,4 +59,11 @@ $continuous_reading = ranked_magazine_continuous_reading();
 		<?php if ( $article_view && 'hidden' !== $sidebar_position ) { get_sidebar( 'story' ); } ?>
 	</div>
 </main>
+<?php if ( ranked_magazine_article_lightbox_enabled() ) : ?>
+	<dialog class="magazine-lightbox" data-story-lightbox<?php if ( ranked_magazine_appearance()['linked_image_lightbox'] ) : ?> data-linked-images<?php endif; ?> aria-label="<?php esc_attr_e( 'Full-size image', 'ranked-magazine' ); ?>">
+		<button type="button" class="magazine-lightbox-close" aria-label="<?php esc_attr_e( 'Close image', 'ranked-magazine' ); ?>" autofocus>×</button>
+		<img alt="">
+		<a class="magazine-lightbox-fallback" target="_blank" rel="noopener" hidden><?php esc_html_e( 'Open original image', 'ranked-magazine' ); ?></a>
+	</dialog>
+<?php endif; ?>
 <?php get_footer(); ?>

@@ -2,7 +2,7 @@
   const placeholder = window.rankedMagazineImageFallback;
   if (!placeholder) return;
 
-  const images = '.ph-img, .magazine-content img, .magazine-lightbox > img';
+  const images = '.ph-img, .magazine-content img';
   const videoPreviews = '.magazine-youtube img, .magazine-file-video img';
 
   function showPlaceholder(image) {

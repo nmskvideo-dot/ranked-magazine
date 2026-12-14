@@ -597,3 +597,15 @@ msgstr "Замінює новини за темою. Кожна стаття м�
 
 msgid "Additional articles"
 msgstr "Додаткові статті"
+
+msgid "Linked images"
+msgstr "Зображення з посиланнями"
+
+msgid "Open links to image files in a lightbox"
+msgstr "Відкривати посилання на зображення в модальному вікні"
+
+msgid "Full-size image"
+msgstr "Зображення в повному розмірі"
+
+msgid "Open original image"
+msgstr "Відкрити оригінал зображення"

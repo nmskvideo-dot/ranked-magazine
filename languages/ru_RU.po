@@ -597,3 +597,15 @@ msgstr "Заменяет блок похожих новостей. У каждо
 
 msgid "Additional articles"
 msgstr "Дополнительные статьи"
+
+msgid "Linked images"
+msgstr "Изображения со ссылками"
+
+msgid "Open links to image files in a lightbox"
+msgstr "Открывать ссылки на изображения в модальном окне"
+
+msgid "Full-size image"
+msgstr "Изображение в полном размере"
+
+msgid "Open original image"
+msgstr "Открыть оригинал изображения"

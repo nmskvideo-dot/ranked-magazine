@@ -6,6 +6,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/inc/appearance.php';
+require_once __DIR__ . '/inc/article-content.php';
 require_once __DIR__ . '/inc/advertising.php';
 require_once __DIR__ . '/inc/sidebar-layout.php';
 require_once __DIR__ . '/inc/video-schema.php';
@@ -56,7 +57,7 @@ function ranked_magazine_assets() {
 		'before'
 	);
 	$continuous_reading = ranked_magazine_continuous_reading();
-	if ( $continuous_reading || ( ranked_magazine_is_article_view() && has_post_thumbnail( get_queried_object_id() ) && ! post_password_required( get_queried_object_id() ) ) ) {
+	if ( ranked_magazine_article_lightbox_enabled() ) {
 		wp_enqueue_script( 'ranked-magazine-story-image', get_theme_file_uri( 'assets/story-image.js' ), array(), $version, true );
 	}
 	if ( $continuous_reading ) {

@@ -1,12 +1,6 @@
 <?php
-$image_id = get_post_thumbnail_id();
-$full_url = wp_get_attachment_image_url( $image_id, 'full' );
-$preview  = wp_get_attachment_image(
-	$image_id,
-	'medium',
-	false,
-	array( 'sizes' => '(max-width: 600px) calc(100vw - 32px), (max-width: 860px) 42vw, 320px' )
-);
+$full_url = $args['full_url'] ?? '';
+$preview  = $args['preview'] ?? '';
 if ( ! $preview || ! $full_url ) {
 	return;
 }
@@ -16,7 +10,3 @@ if ( ! $preview || ! $full_url ) {
 		<?php echo $preview; ?>
 	</a>
 </figure>
-<dialog class="magazine-lightbox" aria-label="<?php esc_attr_e( 'Featured image', 'ranked-magazine' ); ?>">
-	<button type="button" class="magazine-lightbox-close" aria-label="<?php esc_attr_e( 'Close image', 'ranked-magazine' ); ?>" autofocus>×</button>
-	<img alt="">
-</dialog>

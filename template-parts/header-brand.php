@@ -11,7 +11,7 @@ $logo_sizes = $compact
 		<?php
 		$logo_id    = $appearance[ 'logo_' . $mode ];
 		$size       = $compact ? 'medium' : 'large';
-		$attributes = array( 'class' => 'magazine-brand-image', 'alt' => '', 'sizes' => $logo_sizes );
+		$attributes = array( 'class' => $compact ? 'magazine-compact-brand-image' : 'magazine-brand-image', 'alt' => '', 'sizes' => $logo_sizes );
 		if ( $compact ) {
 			$attributes['loading'] = 'lazy';
 		}

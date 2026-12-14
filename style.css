@@ -48,12 +48,12 @@ Domain Path: /languages
   display: block;
   overflow-wrap: anywhere;
 }
-.magazine-compact-brand .magazine-brand-image {
+.magazine-compact-brand-image {
   display: block;
   width: auto;
   height: auto;
-  max-width: min(100%, 168px);
-  max-height: 32px;
+  max-inline-size: min(100%, 168px);
+  max-block-size: 32px;
 }
 .magazine-nav-slot[data-header-state] .mainnav .magazine-nav {
   margin-inline: auto 0;
@@ -505,7 +505,7 @@ body:has([data-continuous-reading]) footer.s126 {
 .magazine-lightbox::backdrop {
   background: transparent;
 }
-.magazine-lightbox img {
+.magazine-lightbox img:not([hidden]) {
   display: block;
   width: auto;
   height: auto;
@@ -513,6 +513,12 @@ body:has([data-continuous-reading]) footer.s126 {
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
   border-radius: inherit;
+}
+.magazine-lightbox-fallback:not([hidden]) {
+  display: block;
+  padding: 60px 18px 18px;
+  border-radius: inherit;
+  background: var(--rm-surface);
 }
 .magazine-lightbox-close {
   position: absolute;
