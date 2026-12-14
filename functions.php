@@ -12,6 +12,7 @@ require_once __DIR__ . '/inc/video-schema.php';
 require_once __DIR__ . '/inc/story-tools.php';
 require_once __DIR__ . '/inc/story-widgets.php';
 require_once __DIR__ . '/inc/front-end-assets.php';
+require_once __DIR__ . '/inc/github-updates.php';
 
 const RANKED_MAGAZINE_FEATURED = 'ranked_magazine_featured_post';
 

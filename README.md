@@ -13,6 +13,23 @@ Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScrip
 3. In WordPress, open **Appearance → Themes** and activate **Ranked Magazine**. You can also zip the `ranked-magazine` directory and upload it through **Appearance → Themes → Add New → Upload Theme**.
 4. Publish a few posts with featured images to populate the homepage. To select a lead story, open a post and use its **Featured story** panel.
 
+## Updates
+
+On WordPress 6.1 or later, the active theme checks this repository's latest stable GitHub release through the standard WordPress update screen. Install an available update under **Dashboard → Updates**, or select **Enable auto-updates** in the theme details under **Appearance → Themes**.
+
+The update installs into `wp-content/themes/ranked-magazine/`. Use the `ranked-magazine.zip` release asset for installation. GitHub's automatically generated source ZIP uses a different folder name.
+
+### Publishing a release
+
+1. Bump `Version` in `style.css`, commit the change, and tag that commit with the matching version, such as `v0.1.43`.
+2. From the repository root, create the ZIP from that tag. The prefix puts every file under the existing WordPress theme directory.
+
+   ```sh
+   git archive --format=zip --prefix=ranked-magazine/ --output=../ranked-magazine.zip v0.1.43
+   ```
+
+3. Create a GitHub release for that tag, attach `ranked-magazine.zip`, and publish it as the latest stable release.
+
 ## Configuration
 
 | Where | What you can set up |
