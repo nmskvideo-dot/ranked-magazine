@@ -13,6 +13,7 @@ require_once __DIR__ . '/inc/story-tools.php';
 require_once __DIR__ . '/inc/story-widgets.php';
 require_once __DIR__ . '/inc/front-end-assets.php';
 require_once __DIR__ . '/inc/github-updates.php';
+require_once __DIR__ . '/inc/continuous-reading.php';
 
 const RANKED_MAGAZINE_FEATURED = 'ranked_magazine_featured_post';
 
@@ -54,8 +55,13 @@ function ranked_magazine_assets() {
 		'window.rankedMagazineImageFallback = ' . wp_json_encode( get_theme_file_uri( 'assets/post-placeholder.svg' ), JSON_HEX_TAG ) . ';',
 		'before'
 	);
-	if ( ranked_magazine_is_article_view() && has_post_thumbnail( get_queried_object_id() ) && ! post_password_required( get_queried_object_id() ) ) {
+	$continuous_reading = ranked_magazine_continuous_reading();
+	if ( $continuous_reading || ( ranked_magazine_is_article_view() && has_post_thumbnail( get_queried_object_id() ) && ! post_password_required( get_queried_object_id() ) ) ) {
 		wp_enqueue_script( 'ranked-magazine-story-image', get_theme_file_uri( 'assets/story-image.js' ), array(), $version, true );
+	}
+	if ( $continuous_reading ) {
+		wp_enqueue_script( 'ranked-magazine-file-video', get_theme_file_uri( 'assets/file-video.js' ), array(), $version, true );
+		wp_enqueue_script( 'ranked-magazine-continuous-reading', get_theme_file_uri( 'assets/continuous-reading.js' ), array(), $version, true );
 	}
 	if ( ranked_magazine_is_article_view() ) {
 		wp_enqueue_script( 'ranked-magazine-story-tools', get_theme_file_uri( 'assets/story-tools.js' ), array(), $version, true );
@@ -64,7 +70,7 @@ function ranked_magazine_assets() {
 			wp_enqueue_script( 'ranked-magazine-story-toc', get_theme_file_uri( 'assets/story-toc.js' ), array(), $version, true );
 		}
 	}
-	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+	if ( is_singular() && ! $continuous_reading && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
 }

@@ -2,6 +2,15 @@
 
 User-facing changes to Ranked Magazine are listed here by version.
 
+## [0.1.44][release-0144] · 2026-12-14
+
+- Added an optional continuous reading mode with a limit of 20, 40, 60, 80, or 100 additional articles. It preloads the next article at about 80% of a long story, keeps the reader's scroll position, and updates the browser address as readers move between stories.
+- Continuous reading replaces the related news section. A button opens each article's discussion on its own page.
+- Added a compact header that appears when scrolling upward and hides when scrolling downward. It shows a smaller logo or the full site name on the left and responsive navigation on the right.
+- Refined mobile article controls. The date and reading time stack beside the header buttons, social links appear as a single row of icons, and the discussion button spans the full width.
+
+[Compare 0.1.43 and 0.1.44][compare-0144].
+
 ## [0.1.43][release-0143] · 2026-12-14
 
 - Added update checks for stable GitHub releases through WordPress 6.1 or later. Site administrators can enable background updates in the theme details.
@@ -14,6 +23,8 @@ User-facing changes to Ranked Magazine are listed here by version.
 
 First version published in this repository. It includes the editorial homepage, archives with paginated and on-demand loading, light and dark modes, article reading tools, configurable sidebars, media previews, structured data, and Ukrainian and Russian translations.
 
+[release-0144]: https://github.com/nmskvideo-dot/ranked-magazine/releases/tag/v0.1.44
+[compare-0144]: https://github.com/nmskvideo-dot/ranked-magazine/compare/v0.1.43...v0.1.44
 [release-0143]: https://github.com/nmskvideo-dot/ranked-magazine/releases/tag/v0.1.43
 [compare-0143]: https://github.com/nmskvideo-dot/ranked-magazine/compare/4cf2af137837c1ad091bbfdce4e43d8b1bf4fd72...v0.1.43
 [source-0142]: https://github.com/nmskvideo-dot/ranked-magazine/tree/4cf2af137837c1ad091bbfdce4e43d8b1bf4fd72

@@ -10,6 +10,7 @@ require_once __DIR__ . '/typography.php';
 const RANKED_MAGAZINE_APPEARANCE = 'ranked_magazine_appearance';
 const RANKED_MAGAZINE_LOGO_WIDTH = 400;
 const RANKED_MAGAZINE_LOGO_MAX_WIDTH = 1400;
+const RANKED_MAGAZINE_READING_LIMITS = array( 20, 40, 60, 80, 100 );
 
 function ranked_magazine_sanitize_appearance( $input ) {
 	$input  = is_array( $input ) ? $input : array();
@@ -17,6 +18,7 @@ function ranked_magazine_sanitize_appearance( $input ) {
 	if ( $accent && 4 === strlen( $accent ) ) {
 		$accent = '#' . $accent[1] . $accent[1] . $accent[2] . $accent[2] . $accent[3] . $accent[3];
 	}
+	$reading_limit = filter_var( $input['continuous_reading_limit'] ?? 20, FILTER_VALIDATE_INT );
 
 	$appearance = array(
 		'accent'               => $accent ?: '#ea580c',
@@ -26,6 +28,8 @@ function ranked_magazine_sanitize_appearance( $input ) {
 		'critical_css'         => in_array( $input['critical_css'] ?? false, array( true, 1, '1' ), true ),
 		'critical_css_code'    => ranked_magazine_valid_critical_css( $input['critical_css_code'] ?? '' ) ? trim( $input['critical_css_code'] ?? '' ) : '',
 		'scroll_top'           => in_array( $input['scroll_top'] ?? true, array( true, 1, '1' ), true ),
+		'continuous_reading'   => in_array( $input['continuous_reading'] ?? false, array( true, 1, '1' ), true ),
+		'continuous_reading_limit' => in_array( $reading_limit, RANKED_MAGAZINE_READING_LIMITS, true ) ? $reading_limit : 20,
 	);
 	$typography               = $input['typography'] ?? '';
 	$appearance['typography'] = is_string( $typography ) && isset( ranked_magazine_font_pairs()[ $typography ] ) ? $typography : 'system';
@@ -288,6 +292,25 @@ function ranked_magazine_appearance_page() {
 							<input type="checkbox" name="ranked_magazine_appearance[scroll_top]" value="1" <?php checked( $appearance['scroll_top'] ); ?>>
 							<?php esc_html_e( 'Show the Back to top button after scrolling down', 'ranked-magazine' ); ?>
 						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ranked-magazine-continuous-reading"><?php esc_html_e( 'Continuous reading', 'ranked-magazine' ); ?></label></th>
+					<td>
+						<input type="hidden" name="ranked_magazine_appearance[continuous_reading]" value="0">
+						<label>
+							<input type="checkbox" id="ranked-magazine-continuous-reading" name="ranked_magazine_appearance[continuous_reading]" value="1" aria-describedby="ranked-magazine-continuous-reading-help" <?php checked( $appearance['continuous_reading'] ); ?>>
+							<?php esc_html_e( 'Automatically load older articles as readers scroll', 'ranked-magazine' ); ?>
+						</label>
+						<p class="description" id="ranked-magazine-continuous-reading-help"><?php esc_html_e( 'Replaces Related news. Each article links to its own comments.', 'ranked-magazine' ); ?></p>
+						<p>
+							<label for="ranked-magazine-continuous-reading-limit"><?php esc_html_e( 'Additional articles', 'ranked-magazine' ); ?></label>
+							<select id="ranked-magazine-continuous-reading-limit" name="ranked_magazine_appearance[continuous_reading_limit]">
+								<?php foreach ( RANKED_MAGAZINE_READING_LIMITS as $limit ) : ?>
+									<option value="<?php echo esc_attr( $limit ); ?>" <?php selected( $appearance['continuous_reading_limit'], $limit ); ?>><?php echo esc_html( number_format_i18n( $limit ) ); ?></option>
+								<?php endforeach; ?>
+							</select>
+						</p>
 					</td>
 				</tr>
 				<tr>

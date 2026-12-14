@@ -112,9 +112,12 @@ document.querySelectorAll('nav[data-submenu-label]').forEach((nav, navIndex) => 
     const menu = nav.firstElementChild;
     const burger = header.querySelector('.burger');
     const panel = document.getElementById('site-menu');
+    const slot = header.closest('.magazine-nav-slot');
+    const mobile = window.matchMedia('(max-width: 760px)');
 
     function updateLayout() {
-      const fits = menu.getBoundingClientRect().width <= nav.getBoundingClientRect().width;
+      const mobileDock = mobile.matches && slot?.hasAttribute('data-header-state');
+      const fits = !mobileDock && menu.getBoundingClientRect().width <= nav.getBoundingClientRect().width;
       const mode = fits ? 'full' : 'compact';
       if (header.dataset.menuMode !== mode) {
         const focused = document.activeElement;
@@ -142,6 +145,8 @@ document.querySelectorAll('nav[data-submenu-label]').forEach((nav, navIndex) => 
     nav.addEventListener('focusout', (event) => {
       if (event.relatedTarget && !nav.contains(event.relatedTarget)) closeMenu();
     });
+    slot?.addEventListener('ranked-magazine:header-layout', updateLayout);
+    slot?.addEventListener('ranked-magazine:header-hide', closeMenu);
     updateLayout();
     window.addEventListener('resize', updateLayout);
     if ('ResizeObserver' in window) {
@@ -151,6 +156,85 @@ document.querySelectorAll('nav[data-submenu-label]').forEach((nav, navIndex) => 
     }
   }
 });
+
+(() => {
+  const slot = document.querySelector('.magazine-nav-slot');
+  if (!slot) return;
+
+  const dock = slot.querySelector('.magazine-nav-dock');
+  const brand = dock.querySelector('.magazine-compact-brand');
+  const adminBar = document.getElementById('wpadminbar');
+  const menu = document.getElementById('site-menu');
+  const search = document.getElementById('site-search');
+  const burger = dock.querySelector('.burger');
+  const searchToggle = dock.querySelector('.search-toggle');
+  let lastY = Math.max(0, window.scrollY);
+  let travel = 0;
+  let frame = 0;
+
+  function hideDock() {
+    if (dock.contains(document.activeElement)) document.activeElement.blur();
+    menu.hidden = true;
+    burger.setAttribute('aria-expanded', 'false');
+    dock.inert = true;
+    slot.dataset.headerState = 'hidden';
+    slot.dispatchEvent(new Event('ranked-magazine:header-hide'));
+  }
+
+  function updateDock() {
+    frame = 0;
+    const y = Math.max(0, window.scrollY);
+    const delta = y - lastY;
+    lastY = y;
+    if (delta) travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+
+    const offset = Math.max(0, adminBar?.getBoundingClientRect().bottom || 0);
+    const floating = slot.hasAttribute('data-header-state');
+    const pastHeader = slot.getBoundingClientRect().bottom <= offset;
+    if (!pastHeader) {
+      if (floating) {
+        const brandFocused = document.activeElement === brand;
+        delete slot.dataset.headerState;
+        slot.style.removeProperty('--rm-nav-slot-height');
+        slot.style.removeProperty('--rm-nav-dock-top');
+        dock.inert = false;
+        brand.hidden = true;
+        slot.dispatchEvent(new Event('ranked-magazine:header-layout'));
+        if (brandFocused) slot.closest('header').querySelector('.hdr-top .magazine-brand')?.focus({ preventScroll: true });
+      }
+      travel = 0;
+      return;
+    }
+
+    if (!floating) {
+      // The original menu remains in flow while its full-size panel is open.
+      if (!menu.hidden) return;
+      slot.style.setProperty('--rm-nav-slot-height', slot.getBoundingClientRect().height + 'px');
+      search.hidden = true;
+      searchToggle.setAttribute('aria-expanded', 'false');
+      brand.hidden = false;
+      hideDock();
+      slot.dispatchEvent(new Event('ranked-magazine:header-layout'));
+    }
+    slot.style.setProperty('--rm-nav-dock-top', offset + 'px');
+
+    if (travel <= -8 && slot.dataset.headerState !== 'shown') {
+      slot.dataset.headerState = 'shown';
+      dock.inert = false;
+    } else if (travel >= 8 && slot.dataset.headerState === 'shown') {
+      hideDock();
+    }
+  }
+
+  function schedule() {
+    if (!frame) frame = window.requestAnimationFrame(updateDock);
+  }
+
+  updateDock();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('pageshow', schedule);
+})();
 
 (() => {
   const backToTop = document.querySelector('.magazine-scroll-top');

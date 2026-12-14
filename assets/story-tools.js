@@ -6,8 +6,10 @@
   let index = sizes.indexOf(sizes.includes(saved) ? saved : 1);
   root.style.setProperty('--rm-article-font-scale', sizes[index]);
 
-  function bindTextSize() {
-    const group = document.querySelector('.magazine-text-size');
+  const updateTextControls = new Set();
+
+  function bindTextSize(article) {
+    const group = article.querySelector('.magazine-text-size');
     if (!group) return;
 
     const buttons = group.querySelectorAll('[data-font-step]');
@@ -22,7 +24,7 @@
         if (button.getAttribute('aria-disabled') === 'true') return;
         index += Number(button.dataset.fontStep);
         root.style.setProperty('--rm-article-font-scale', sizes[index]);
-        updateButtons();
+        updateTextControls.forEach((update) => update());
         status.textContent = status.dataset.sizeMessage.replace('%s', Math.round(sizes[index] * 100) + '%');
         try {
           localStorage.setItem(storageKey, String(sizes[index]));
@@ -32,12 +34,13 @@
       });
     }
 
+    updateTextControls.add(updateButtons);
     updateButtons();
     group.hidden = false;
   }
 
-  function bindShare() {
-    const share = document.querySelector('.magazine-story-share');
+  function bindShare(article) {
+    const share = article.querySelector('.magazine-story-share');
     if (!share) return;
 
     const summary = share.querySelector('summary');
@@ -98,8 +101,11 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    bindTextSize();
-    bindShare();
-  }, { once: true });
+  function bindStoryTools(article) {
+    bindTextSize(article);
+    bindShare(article);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => bindStoryTools(document), { once: true });
+  document.addEventListener('ranked-magazine:article-added', (event) => bindStoryTools(event.detail));
 })();

@@ -1,7 +1,8 @@
-const featuredImageLink = document.querySelector('.magazine-image-link');
-const featuredImageDialog = document.querySelector('.magazine-lightbox');
+function rankedMagazineBindFeaturedImage(article) {
+  const featuredImageLink = article.querySelector('.magazine-image-link');
+  const featuredImageDialog = article.querySelector('.magazine-lightbox');
 
-if (featuredImageLink && featuredImageDialog && typeof featuredImageDialog.showModal === 'function') {
+  if (!featuredImageLink || !featuredImageDialog || typeof featuredImageDialog.showModal !== 'function') return;
   const fullImage = featuredImageDialog.querySelector('img');
   const closeButton = featuredImageDialog.querySelector('button');
   featuredImageLink.setAttribute('aria-haspopup', 'dialog');
@@ -20,3 +21,6 @@ if (featuredImageLink && featuredImageDialog && typeof featuredImageDialog.showM
   });
   featuredImageDialog.addEventListener('close', () => featuredImageLink.focus());
 }
+
+rankedMagazineBindFeaturedImage(document);
+document.addEventListener('ranked-magazine:article-added', (event) => rankedMagazineBindFeaturedImage(event.detail));

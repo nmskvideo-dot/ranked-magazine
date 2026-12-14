@@ -567,3 +567,33 @@ msgstr "Видео с YouTube"
 #: inc/appearance.php:314
 msgid "stories"
 msgstr "статей"
+
+msgid "Continuous reading"
+msgstr "Непрерывное чтение"
+
+msgid "Automatically load older articles as readers scroll"
+msgstr "Автоматически загружать более ранние статьи при прокрутке"
+
+msgid "Loads up to 20 more articles in place of Related news. Each article links to its own comments."
+msgstr "Вместо блока похожих новостей загрузится до 20 других статей. У каждой статьи есть ссылка на её комментарии."
+
+msgid "Read or leave comments"
+msgstr "Читать или оставить комментарий"
+
+msgid "Read comments"
+msgstr "Читать комментарии"
+
+msgid "Loading the next article…"
+msgstr "Загружается следующая статья…"
+
+msgid "The next article could not be loaded. Use the link to open it."
+msgstr "Не удалось загрузить следующую статью. Откройте её по ссылке."
+
+msgid "Next article"
+msgstr "Следующая статья"
+
+msgid "Replaces Related news. Each article links to its own comments."
+msgstr "Заменяет блок похожих новостей. У каждой статьи есть ссылка на её комментарии."
+
+msgid "Additional articles"
+msgstr "Дополнительные статьи"

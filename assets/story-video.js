@@ -1,4 +1,4 @@
-document.querySelectorAll('.magazine-youtube-preview').forEach((preview) => {
+function rankedMagazineBindYouTubePreview(preview) {
   const thumbnail = preview.querySelector('img');
   function loadHdThumbnail() {
     if (!preview.isConnected) return;
@@ -40,4 +40,9 @@ document.querySelectorAll('.magazine-youtube-preview').forEach((preview) => {
     preview.replaceWith(player);
     player.focus({ preventScroll: true });
   });
+}
+
+document.querySelectorAll('.magazine-youtube-preview').forEach(rankedMagazineBindYouTubePreview);
+document.addEventListener('ranked-magazine:article-added', (event) => {
+  event.detail.querySelectorAll('.magazine-youtube-preview').forEach(rankedMagazineBindYouTubePreview);
 });

@@ -567,3 +567,33 @@ msgstr "Відео з YouTube"
 #: inc/appearance.php:314
 msgid "stories"
 msgstr "статей"
+
+msgid "Continuous reading"
+msgstr "Безперервне читання"
+
+msgid "Automatically load older articles as readers scroll"
+msgstr "Автоматично завантажувати попередні статті під час прокручування"
+
+msgid "Loads up to 20 more articles in place of Related news. Each article links to its own comments."
+msgstr "Замість новин за темою завантажиться до 20 інших статей. Кожна стаття має посилання на свої коментарі."
+
+msgid "Read or leave comments"
+msgstr "Читати або залишити коментар"
+
+msgid "Read comments"
+msgstr "Читати коментарі"
+
+msgid "Loading the next article…"
+msgstr "Завантажується наступна стаття…"
+
+msgid "The next article could not be loaded. Use the link to open it."
+msgstr "Не вдалося завантажити наступну статтю. Відкрийте її за посиланням."
+
+msgid "Next article"
+msgstr "Наступна стаття"
+
+msgid "Replaces Related news. Each article links to its own comments."
+msgstr "Замінює новини за темою. Кожна стаття має посилання на свої коментарі."
+
+msgid "Additional articles"
+msgstr "Додаткові статті"

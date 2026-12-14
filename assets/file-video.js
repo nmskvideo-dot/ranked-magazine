@@ -1,4 +1,4 @@
-document.querySelectorAll('.magazine-file-video').forEach((card) => {
+function rankedMagazineBindFileVideo(card) {
   const preview = card.querySelector('.magazine-file-video-preview');
   const thumbnail = preview.querySelector('video');
   const template = card.querySelector('template');
@@ -55,4 +55,9 @@ document.querySelectorAll('.magazine-file-video').forEach((card) => {
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });
+}
+
+document.querySelectorAll('.magazine-file-video').forEach(rankedMagazineBindFileVideo);
+document.addEventListener('ranked-magazine:article-added', (event) => {
+  event.detail.querySelectorAll('.magazine-file-video').forEach(rankedMagazineBindFileVideo);
 });

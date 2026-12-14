@@ -1,7 +1,7 @@
 /*
 Theme Name: Ranked Magazine
 Description: A magazine theme with a featured story and a chronological news homepage.
-Version: 0.1.43
+Version: 0.1.44
 Requires PHP: 7.4
 Update URI: https://github.com/nmskvideo-dot/ranked-magazine
 Text Domain: ranked-magazine
@@ -11,6 +11,94 @@ Domain Path: /languages
 
 
 /* WordPress navigation and content styles. */
+
+.magazine-nav-slot[data-header-state] {
+  block-size: var(--rm-nav-slot-height);
+}
+.magazine-nav-slot[data-header-state] .magazine-nav-dock {
+  position: fixed;
+  z-index: 90;
+  inset: var(--rm-nav-dock-top, 0px) 0 auto;
+  display: flex;
+  flex-direction: column;
+  max-block-size: calc(100dvh - var(--rm-nav-dock-top, 0px));
+  background: var(--rm-background);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 10%);
+}
+.magazine-nav-slot[data-header-state] .s9 {
+  flex: none;
+}
+.magazine-nav-slot[data-header-state="hidden"] .magazine-nav-dock {
+  visibility: hidden;
+}
+.magazine-nav-slot[data-header-state] .s10 {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  min-height: 48px;
+  gap: 12px;
+}
+.magazine-compact-brand {
+  grid-area: 1 / 1;
+  min-width: 0;
+  max-width: min(32vw, 26rem);
+  color: var(--rm-text);
+  font: 800 clamp(1rem, 4vw, 1.35rem)/1.2 var(--rm-heading-font);
+  text-decoration: none;
+}
+.magazine-compact-brand > span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.magazine-compact-brand .magazine-brand-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 168px);
+  max-height: 32px;
+}
+.magazine-nav-slot[data-header-state] .mainnav .magazine-nav {
+  margin-inline: auto 0;
+  gap: 0 18px;
+}
+.magazine-nav-slot[data-header-state] .mainnav > .magazine-nav > li > a {
+  padding-block: 12px;
+  font-size: 14px;
+}
+.magazine-nav-slot[data-header-state] .s10 > .burger {
+  grid-area: 1 / 2;
+  justify-self: end;
+  min-height: 44px;
+  margin: 0;
+  white-space: nowrap;
+}
+.magazine-nav-slot[data-header-state] .magazine-header-actions {
+  display: none;
+}
+.magazine-nav-slot[data-header-state] #site-menu {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@media (max-width: 760px) {
+  .magazine-nav-slot[data-header-state] .s10 {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .magazine-nav-slot[data-header-state] .s10 > .mainnav {
+    display: none;
+  }
+  .magazine-compact-brand {
+    justify-self: start;
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .magazine-nav-slot[data-header-state="shown"] .magazine-nav-dock {
+    animation: magazine-nav-enter .18s ease-out;
+  }
+  @keyframes magazine-nav-enter {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+  }
+}
 
 .magazine-article-ad {
   clear: both;
@@ -276,6 +364,70 @@ Domain Path: /languages
 }
 .magazine-related-news {
   margin-block-start: clamp(32px, 5vw, 52px);
+}
+.magazine-continuous-controls {
+  margin-block: 24px;
+}
+.magazine-continuous-controls,
+body:has([data-continuous-reading]) footer.s126 {
+  /* New articles move these elements down. Keep the viewport anchored to the article instead. */
+  overflow-anchor: none;
+}
+.magazine-continuous-comments {
+  margin-inline-start: auto;
+}
+.magazine-continued-article {
+  margin-block-start: clamp(40px, 7vw, 84px);
+}
+.magazine-continued-article .magazine-article-header > h2 {
+  font: 800 clamp(2rem, 5vw, 3.6rem)/1.1 var(--rm-heading-font);
+  margin: 0 0 20px;
+  overflow-wrap: anywhere;
+}
+.magazine-continuous-link,
+.magazine-continuous-link:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--rm-border);
+  border-radius: 8px;
+  background: var(--rm-surface);
+  color: var(--rm-text);
+  font-weight: 700;
+}
+.magazine-continuous-link:hover {
+  border-color: var(--rm-accent);
+}
+@media (max-width: 600px) {
+  .magazine-story-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+  .magazine-story-byline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .magazine-social-links {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+  }
+  .magazine-social-links a {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .magazine-social-link-label {
+    display: none;
+  }
+  .magazine-continuous-comments {
+    width: 100%;
+    justify-content: center;
+    margin-inline-start: 0;
+    text-align: center;
+  }
 }
 .magazine-related-news .s70 {
   margin-block-end: 20px;

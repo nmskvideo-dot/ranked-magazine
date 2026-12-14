@@ -23,14 +23,17 @@ $networks = array(
 	),
 );
 ?>
-<div class="magazine-article-share" role="group" aria-label="<?php esc_attr_e( 'Share this article', 'ranked-magazine' ); ?>">
+<div class="magazine-article-share">
 	<span class="magazine-article-share-label"><?php esc_html_e( 'Share this article', 'ranked-magazine' ); ?></span>
-	<div class="magazine-social-links">
+	<div class="magazine-social-links" role="group" aria-label="<?php esc_attr_e( 'Share this article', 'ranked-magazine' ); ?>">
 		<?php foreach ( $networks as $key => $network ) : ?>
-			<a href="<?php echo esc_url( $share[ $key ], 'viber' === $key ? array( 'viber' ) : array( 'https' ) ); ?>"<?php if ( 'viber' !== $key ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
+			<a href="<?php echo esc_url( $share[ $key ], 'viber' === $key ? array( 'viber' ) : array( 'https' ) ); ?>" aria-label="<?php echo esc_attr( $network['label'] ); ?>"<?php if ( 'viber' !== $key ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>>
 				<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="<?php echo esc_attr( $network['path'] ); ?>"></path></svg>
-				<?php echo esc_html( $network['label'] ); ?>
+				<span class="magazine-social-link-label"><?php echo esc_html( $network['label'] ); ?></span>
 			</a>
 		<?php endforeach; ?>
 	</div>
+	<?php if ( ! empty( $args['discussion_link'] ) && ( comments_open() || get_comments_number() ) ) : ?>
+		<a class="magazine-continuous-link magazine-continuous-comments" href="<?php echo esc_url( get_comments_link() ); ?>"><?php echo comments_open() ? esc_html__( 'Read or leave comments', 'ranked-magazine' ) : esc_html__( 'Read comments', 'ranked-magazine' ); ?></a>
+	<?php endif; ?>
 </div>
