@@ -1,0 +1,569 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Ranked Magazine 0.1.41\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: ranked-magazine\n"
+
+#: template-parts/story-meta.php:15
+#, php-format
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s хв читання"
+msgstr[1] "%s хв читання"
+msgstr[2] "%s хв читання"
+
+#: inc/story-widgets.php:29
+msgid "A content widget for the Story sidebar."
+msgstr "Віджет із матеріалами для бічної панелі статті."
+
+#: style.css:3
+msgid "A magazine theme with a featured story and a chronological news homepage."
+msgstr "Тема для новинного сайту з головною статтею та стрічкою новин у хронологічному порядку."
+
+#: inc/appearance.php:182
+msgid "Accent color"
+msgstr "Акцентний колір"
+
+#: inc/advertising.php:55
+msgid "Add ad code from a provider you trust. Leave a code field empty to hide that placement."
+msgstr "Вставте рекламний код від надійного постачальника. Залиште поле порожнім, щоб приховати цей блок."
+
+#: inc/appearance.php:169
+msgid "Advertising"
+msgstr "Реклама"
+
+#: inc/appearance.php:168
+msgid "Appearance"
+msgstr "Вигляд"
+
+#: inc/appearance.php:220
+msgid "Applies to both color modes. The logo scales down on narrow screens."
+msgstr "Для обох колірних режимів. На вузьких екранах логотип пропорційно зменшується."
+
+#: inc/appearance.php:319
+msgid "Arrange these widgets under Appearance → Widgets. The article contents appear only when the story has H2 or H3 headings."
+msgstr "Порядок віджетів можна змінити в розділі «Вигляд → Віджети». Зміст з’являється, якщо в статті є заголовки H2 або H3."
+
+#: template-parts/story-meta.php:32
+msgid "Article link"
+msgstr "Посилання на статтю"
+
+#: template-parts/story-meta.php:37
+msgid "Article text size"
+msgstr "Розмір тексту статті"
+
+#: template-parts/story-meta.php:41
+#, php-format
+msgid "Article text size: %s"
+msgstr "Розмір тексту статті: %s"
+
+#: inc/appearance.php:240
+msgid "Assign a menu to the Bottom footer menu location to show links here."
+msgstr "Щоб показати тут посилання, призначте меню області «Нижнє меню підвалу»."
+
+#: footer.php:86 inc/appearance.php:284
+msgid "Back to top"
+msgstr "На початок"
+
+#: inc/advertising.php:52
+msgid "Below the post content"
+msgstr "Під текстом запису"
+
+#: inc/advertising.php:50
+msgid "Below the post title"
+msgstr "Під заголовком запису"
+
+#: inc/appearance.php:200
+msgid "Black and white"
+msgstr "Чорно-білі"
+
+#: footer.php:74 functions.php:28
+msgid "Bottom footer menu"
+msgstr "Нижнє меню підвалу"
+
+#: sidebar-story.php:41
+msgid "Categories"
+msgstr "Категорії"
+
+#: inc/appearance.php:146
+msgid "Choose or upload image"
+msgstr "Вибрати або завантажити зображення"
+
+#: template-parts/single-image.php:20
+msgid "Close image"
+msgstr "Закрити зображення"
+
+#: template-parts/file-video.php:22
+msgid "Close video"
+msgstr "Закрити відео"
+
+#: inc/appearance.php:199
+msgid "Color"
+msgstr "Кольорові"
+
+#: comments.php:10
+msgid "Comments"
+msgstr "Коментарі"
+
+#: comments.php:33
+msgid "Comments are closed."
+msgstr "Коментування закрито."
+
+#: template-parts/story-meta.php:28
+msgid "Copy link"
+msgstr "Копіювати посилання"
+
+#: template-parts/news-feed.php:42
+msgid "Could not load more news. Try again or use the page links."
+msgstr "Не вдалося завантажити новини. Спробуйте ще раз або скористайтеся посиланнями на сторінки."
+
+#: inc/appearance.php:269
+msgid "Critical CSS"
+msgstr "Критичний CSS"
+
+#: inc/appearance.php:277
+msgid "Critical CSS code"
+msgstr "Код критичного CSS"
+
+#: inc/typography.php:50
+msgid "Current system font stack"
+msgstr "Системні шрифти"
+
+#: inc/appearance.php:190
+msgid "Dark"
+msgstr "Темний"
+
+#: header.php:63
+msgid "Dark mode"
+msgstr "Темний режим"
+
+#: inc/appearance.php:215
+msgid "Dark mode logo"
+msgstr "Логотип для темного режиму"
+
+#: inc/advertising.php:70
+msgid "Days after publication"
+msgstr "Днів після публікації"
+
+#: template-parts/story-meta.php:38
+msgid "Decrease article text size"
+msgstr "Зменшити розмір тексту статті"
+
+#: inc/appearance.php:186
+msgid "Default color mode"
+msgstr "Колірний режим за замовчуванням"
+
+#: front-page.php:97
+msgid "Don’t miss"
+msgstr "Не пропустіть"
+
+#: inc/typography.php:62
+msgid "Each pair lists the heading font first and the body font second. For articles in Ukrainian, choose a pair from the Ukrainian Cyrillic and Latin group."
+msgstr "Перший шрифт у парі використовується для заголовків, другий — для основного тексту. Для статей українською виберіть пару з групи «Українська кирилиця та латиниця»."
+
+#: template-parts/story-meta.php:29
+msgid "Email"
+msgstr "Електронна пошта"
+
+#: inc/advertising.php:73
+msgid "Enter 0 to show the ad as soon as the post is published."
+msgstr "Вкажіть 0, щоб показувати рекламу одразу після публікації."
+
+#: inc/appearance.php:79
+msgid "Enter CSS without style tags. The previous Critical CSS was kept."
+msgstr "Вставте CSS без тегів style. Попередній код критичного CSS збережено."
+
+#: functions.php:117
+msgid "Feature on the homepage"
+msgstr "Зробити головною новиною"
+
+#: front-page.php:63
+msgid "Featured"
+msgstr "Головна новина"
+
+#: template-parts/single-image.php:19
+msgid "Featured image"
+msgstr "Зображення запису"
+
+#: functions.php:103 functions.php:196
+msgid "Featured story"
+msgstr "Головна новина"
+
+#: inc/typography.php:47
+msgid "Font pairing"
+msgstr "Пара шрифтів"
+
+#: functions.php:88
+#, php-format
+msgid "Footer column %d"
+msgstr "Стовпець у підвалі %d"
+
+#: inc/appearance.php:224
+msgid "Footer copyright text"
+msgstr "Текст копірайту в підвалі"
+
+#: footer.php:55 functions.php:27
+msgid "Footer menu"
+msgstr "Меню в підвалі"
+
+#: inc/appearance.php:237
+msgid "Footer text (right column)"
+msgstr "Текст у правому стовпці підвалу"
+
+#: inc/story-widgets.php:15
+msgid "From the archive"
+msgstr "З архіву"
+
+#: inc/appearance.php:217
+msgid "Header logo width (px)"
+msgstr "Ширина логотипа в шапці (px)"
+
+#: inc/sidebar-layout.php:32
+msgid "Hidden"
+msgstr "Прихована"
+
+#: front-page.php:148 functions.php:559
+msgid "Home"
+msgstr "Головна"
+
+#: inc/appearance.php:205
+msgid "Homepage headlines"
+msgstr "Заголовки на головній"
+
+#: inc/appearance.php:196
+msgid "Homepage photos"
+msgstr "Фотографії на головній"
+
+#: front-page.php:81
+msgid "In brief"
+msgstr "Коротко"
+
+#: front-page.php:137
+msgid "In focus"
+msgstr "У фокусі"
+
+#: inc/story-widgets.php:13
+msgid "In this article"
+msgstr "У цій статті"
+
+#: template-parts/story-meta.php:39
+msgid "Increase article text size"
+msgstr "Збільшити розмір тексту статті"
+
+#: inc/advertising.php:51
+msgid "Inside the post content"
+msgstr "У тексті запису"
+
+#: front-page.php:39 front-page.php:90 index.php:14 sidebar-story.php:32
+msgid "Latest news"
+msgstr "Останні новини"
+
+#: inc/typography.php:42
+msgid "Latin only"
+msgstr "Лише латиниця"
+
+#: comments.php:27
+msgid "Leave a comment"
+msgstr "Залишити коментар"
+
+#: inc/appearance.php:232
+msgid "Leave blank to display the current year and site name."
+msgstr "Залиште поле порожнім, щоб автоматично показувати поточний рік і назву сайту."
+
+#: inc/sidebar-layout.php:31
+msgid "Left"
+msgstr "Ліворуч"
+
+#: inc/appearance.php:189
+msgid "Light"
+msgstr "Світлий"
+
+#: inc/appearance.php:214
+msgid "Light mode logo"
+msgstr "Логотип для світлого режиму"
+
+#: inc/appearance.php:210
+msgid "Limit headlines to three lines with an ellipsis."
+msgstr "Обмежувати заголовки трьома рядками з трикрапкою."
+
+#: template-parts/story-meta.php:33
+msgid "Link copied."
+msgstr "Посилання скопійовано."
+
+#: template-parts/story-meta.php:33
+msgid "Link selected. Copy it from the field above."
+msgstr "Посилання виділено. Скопіюйте його з поля вище."
+
+#: inc/appearance.php:274
+msgid "Load first-screen styles directly in the page HTML"
+msgstr "Завантажувати стилі першого екрана безпосередньо в HTML сторінки"
+
+#: template-parts/news-feed.php:35
+msgid "Load more"
+msgstr "Завантажити більше"
+
+#: template-parts/news-feed.php:40
+msgid "Loading more news…"
+msgstr "Завантажуємо новини…"
+
+#: inc/appearance.php:240
+msgid "Manage menu locations"
+msgstr "Керування областями меню"
+
+#: header.php:54
+msgid "Menu"
+msgstr "Меню"
+
+#: front-page.php:116
+msgid "More headlines"
+msgstr "Інші заголовки"
+
+#: front-page.php:109
+msgid "More news"
+msgstr "Інші новини"
+
+#: inc/story-widgets.php:14
+msgid "More on this topic"
+msgstr "Більше на цю тему"
+
+#: inc/story-widgets.php:106
+msgid "More stories"
+msgstr "Інші статті"
+
+#: template-parts/news-feed.php:7
+msgid "Newer stories"
+msgstr "Новіші статті"
+
+#: template-parts/news-feed.php:31
+msgid "News pages"
+msgstr "Сторінки новин"
+
+#: index.php:26
+msgid "No stories found."
+msgstr "Статей не знайдено."
+
+#: front-page.php:146
+msgid "No stories to display."
+msgstr "Немає статей для відображення."
+
+#: inc/appearance.php:310
+#, php-format
+msgid "Number of stories for %s"
+msgstr "Кількість статей у віджеті «%s»"
+
+#: front-page.php:42 template-parts/news-feed.php:8
+msgid "Older stories"
+msgstr "Давніші статті"
+
+#: functions.php:123
+msgid "One story can be featured at a time. It appears here once it is public and published. Without a featured story, the homepage leads with the latest story."
+msgstr "Головною може бути одна новина. Вона з’явиться на головній сторінці після відкритої публікації. Якщо головну новину не вибрано, першою буде найсвіжіша."
+
+#: front-page.php:42 index.php:8
+msgid "Page not found"
+msgstr "Сторінку не знайдено"
+
+#: inc/appearance.php:253
+msgid "Paste trusted HTML or scripts, such as a site counter. The code is added before the closing body tag on every public page."
+msgstr "Вставте надійний HTML або скрипт, наприклад код лічильника. Код додається перед закривальним тегом body на кожній публічній сторінці."
+
+#: inc/appearance.php:249
+msgid "Paste trusted code to add before the closing head tag on every public page."
+msgstr "Вставте надійний код для додавання перед закривальним тегом head на кожній публічній сторінці."
+
+#: functions.php:313
+msgid "Play YouTube video"
+msgstr "Відтворити відео з YouTube"
+
+#: template-parts/file-video.php:11
+msgid "Play video"
+msgstr "Відтворити відео"
+
+#: functions.php:313
+#, php-format
+msgid "Play video: %s"
+msgstr "Відтворити відео: %s"
+
+#: comments.php:28
+msgid "Post comment"
+msgstr "Надіслати коментар"
+
+#: functions.php:26 header.php:56
+msgid "Primary menu"
+msgstr "Основне меню"
+
+#: inc/appearance.php:109 style.css:2
+msgid "Ranked Magazine"
+msgstr "Ranked Magazine"
+
+#: inc/appearance.php:108 inc/appearance.php:165 inc/appearance.php:167
+msgid "Ranked Magazine settings"
+msgstr "Налаштування Ranked Magazine"
+
+#: front-page.php:68
+msgid "Read the story"
+msgstr "Читати статтю"
+
+#: template-parts/related-news.php:35
+msgid "Related news"
+msgstr "Новини за темою"
+
+#: inc/appearance.php:147
+msgid "Remove logo"
+msgstr "Видалити логотип"
+
+#: inc/sidebar-layout.php:30
+msgid "Right"
+msgstr "Праворуч"
+
+#: header.php:67 searchform.php:6 sidebar-story.php:27
+msgid "Search"
+msgstr "Пошук"
+
+#: index.php:5
+#, php-format
+msgid "Search results for “%s”"
+msgstr "Результати пошуку за запитом «%s»"
+
+#: searchform.php:3
+msgid "Search the site"
+msgstr "Пошук на сайті"
+
+#: footer.php:56
+msgid "Sections"
+msgstr "Розділи"
+
+#: template-parts/story-meta.php:22
+msgid "Share article"
+msgstr "Поділитися статтею"
+
+#: template-parts/story-meta.php:27
+msgid "Share options"
+msgstr "Способи поширення"
+
+#: template-parts/story-meta.php:26 template-parts/story-social.php:26 template-parts/story-social.php:27
+msgid "Share this article"
+msgstr "Поділитися статтею"
+
+#: inc/advertising.php:64
+msgid "Show after paragraph"
+msgstr "Показувати після абзацу №"
+
+#: inc/appearance.php:289
+msgid "Show the Back to top button after scrolling down"
+msgstr "Показувати кнопку «На початок» після прокручування сторінки"
+
+#: inc/sidebar-layout.php:21
+msgid "Sidebar layout"
+msgstr "Розташування бічної панелі"
+
+#: inc/sidebar-layout.php:27
+msgid "Sidebar on pages"
+msgstr "Бічна панель на сторінках"
+
+#: inc/sidebar-layout.php:26
+msgid "Sidebar on posts"
+msgstr "Бічна панель у записах"
+
+#: header.php:76
+msgid "Site menu"
+msgstr "Меню сайту"
+
+#: inc/appearance.php:248
+msgid "Site-wide HTML in <head>"
+msgstr "Загальний HTML-код у <head>"
+
+#: inc/appearance.php:252
+msgid "Site-wide footer HTML"
+msgstr "Загальний HTML-код у підвалі"
+
+#: header.php:19
+msgid "Skip to content"
+msgstr "Перейти до вмісту"
+
+#: template-parts/news-feed.php:41
+#, php-format
+msgid "Stories loaded: %s"
+msgstr "Завантажено новин: %s"
+
+#: functions.php:75 inc/appearance.php:294 sidebar-story.php:13
+msgid "Story sidebar"
+msgstr "Бічна панель статті"
+
+#: header.php:56 header.php:76
+#, php-format
+msgid "Submenu for %s"
+msgstr "Підменю для пункту «%s»"
+
+#: inc/advertising.php:67
+msgid "The ad is skipped if the post has fewer paragraphs."
+msgstr "Якщо в записі менше абзаців, реклама не показується."
+
+#: inc/appearance.php:279
+msgid "The editor starts with the theme’s CSS. Clear the field and save to restore it. The code is used only when Critical CSS is enabled."
+msgstr "У редакторі показано CSS теми. Щоб відновити його, очистьте поле й збережіть налаштування. Код застосовується лише тоді, коли критичний CSS увімкнено."
+
+#: functions.php:121
+msgid "To feature this story, uncheck the current featured story and save it first."
+msgstr "Щоб зробити цей запис головним, спочатку зніміть позначку з поточної головної новини та збережіть її."
+
+#: header.php:60
+msgid "Toggle light or dark mode"
+msgstr "Перемкнути світлий або темний режим"
+
+#: front-page.php:122
+msgid "Topics"
+msgstr "Теми"
+
+#: inc/typography.php:41
+msgid "Ukrainian Cyrillic and Latin"
+msgstr "Українська кирилиця та латиниця"
+
+#: functions.php:203
+msgid "Untitled story"
+msgstr "Стаття без заголовка"
+
+#: inc/appearance.php:230
+#, php-format
+msgid "Use %s to insert the current year."
+msgstr "Вставте %s, щоб автоматично показувати поточний рік."
+
+#: inc/appearance.php:141
+msgid "Use this image"
+msgstr "Використати зображення"
+
+#: inc/appearance.php:192
+msgid "Used for visitors who have not chosen a mode in their browser."
+msgstr "Застосовується для відвідувачів, які ще не вибрали режим у браузері."
+
+#: template-parts/file-video.php:21
+msgid "Video player"
+msgstr "Відеопрогравач"
+
+#: template-parts/single-image.php:15
+msgid "View featured image at full size"
+msgstr "Відкрити зображення в повному розмірі"
+
+#: functions.php:90
+msgid "Widgets shown in the site footer."
+msgstr "Віджети в підвалі сайту."
+
+#: functions.php:77
+msgid "Widgets shown to the right of individual posts."
+msgstr "Віджети праворуч від статті."
+
+#: inc/appearance.php:156
+msgid "You do not have permission to edit theme settings."
+msgstr "Ви не маєте дозволу змінювати налаштування теми."
+
+#: functions.php:328
+msgid "YouTube video"
+msgstr "Відео з YouTube"
+
+#: inc/appearance.php:314
+msgid "stories"
+msgstr "статей"

@@ -1,1 +1,38 @@
-# ranked-magazine
+# Ranked Magazine
+
+Ranked Magazine is a classic WordPress theme for news sites and editorial publications. It pairs a lead story with a chronological news homepage and gives readers control over color mode and article text size.
+
+![Ranked Magazine homepage preview](screenshot.png)
+
+## Installation
+
+Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScript, and translations, so there is no build step.
+
+1. Download the repository and extract it. Rename the extracted directory to `ranked-magazine` if needed.
+2. Copy the directory to `wp-content/themes/`. The theme's stylesheet should be at `wp-content/themes/ranked-magazine/style.css`.
+3. In WordPress, open **Appearance → Themes** and activate **Ranked Magazine**. You can also zip the `ranked-magazine` directory and upload it through **Appearance → Themes → Add New → Upload Theme**.
+4. Publish a few posts with featured images to populate the homepage. To select a lead story, open a post and use its **Featured story** panel.
+
+## Configuration
+
+| Where | What you can set up |
+| --- | --- |
+| **Appearance → Ranked Magazine → Appearance** | Accent color, default light or dark mode, a logo for each mode, header logo width, font pair, homepage headline length, photo treatment, and sidebar widgets. Color photos are the default. The photo setting also applies to related news. |
+| **Appearance → Ranked Magazine → Advertising** | Ad placements below the title, after a chosen paragraph, and below the article. Each placement supports a delay after publication. Site-wide HTML snippets can be added in the head or footer. |
+| **Appearance → Customize → Sidebar layout** | Set the sidebar to left, right, or hidden independently for posts and pages. |
+| **Appearance → Menus** | Assign a primary, footer, or bottom footer menu. The primary menu switches to a mobile toggle when the items stop fitting on a single line. |
+| **Appearance → Widgets** | Arrange the story sidebar and the three footer widget columns. |
+| **Settings → General** | Set the site name, tagline, and language. The theme includes Ukrainian and Russian translations. |
+
+The footer can display the site description and a custom copyright line. Use `{year}` in the copyright text to insert the current year automatically.
+
+## Reading experience
+
+- The homepage groups recent stories into editorial sections. Older stories and archives offer numbered pagination and a **Load more** button.
+- Article pages include estimated reading time, resizable article text, social sharing, and related stories. The sidebar can build a table of contents from H2 and H3 headings when they are present.
+- YouTube embeds load the player when a reader clicks the preview. Uploaded videos can open in a modal player. Featured images can also be opened at full size.
+- Individual posts include `NewsArticle` structured data. Video metadata is included as `VideoObject` when available. The theme uses existing WordPress image sizes.
+
+## Caching and optimization
+
+Critical CSS is off by default. If you enable it, you can use the bundled rules or enter your own in the theme settings. If a cache or optimization plugin already manages critical CSS or defers stylesheets, leave the theme option off and clear the plugin cache after changing CSS settings.

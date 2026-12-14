@@ -1,0 +1,569 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Ranked Magazine 0.1.41\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: ranked-magazine\n"
+
+#: template-parts/story-meta.php:15
+#, php-format
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s мин чтения"
+msgstr[1] "%s мин чтения"
+msgstr[2] "%s мин чтения"
+
+#: inc/story-widgets.php:29
+msgid "A content widget for the Story sidebar."
+msgstr "Виджет с материалами для боковой панели статьи."
+
+#: style.css:3
+msgid "A magazine theme with a featured story and a chronological news homepage."
+msgstr "Тема для новостного сайта с главной статьёй и лентой новостей в хронологическом порядке."
+
+#: inc/appearance.php:182
+msgid "Accent color"
+msgstr "Акцентный цвет"
+
+#: inc/advertising.php:55
+msgid "Add ad code from a provider you trust. Leave a code field empty to hide that placement."
+msgstr "Вставьте рекламный код от доверенного поставщика. Оставьте поле пустым, чтобы скрыть этот блок."
+
+#: inc/appearance.php:169
+msgid "Advertising"
+msgstr "Реклама"
+
+#: inc/appearance.php:168
+msgid "Appearance"
+msgstr "Внешний вид"
+
+#: inc/appearance.php:220
+msgid "Applies to both color modes. The logo scales down on narrow screens."
+msgstr "Для обоих цветовых режимов. На узких экранах логотип пропорционально уменьшается."
+
+#: inc/appearance.php:319
+msgid "Arrange these widgets under Appearance → Widgets. The article contents appear only when the story has H2 or H3 headings."
+msgstr "Порядок виджетов можно изменить в разделе «Внешний вид → Виджеты». Оглавление появляется, если в статье есть заголовки H2 или H3."
+
+#: template-parts/story-meta.php:32
+msgid "Article link"
+msgstr "Ссылка на статью"
+
+#: template-parts/story-meta.php:37
+msgid "Article text size"
+msgstr "Размер текста статьи"
+
+#: template-parts/story-meta.php:41
+#, php-format
+msgid "Article text size: %s"
+msgstr "Размер текста статьи: %s"
+
+#: inc/appearance.php:240
+msgid "Assign a menu to the Bottom footer menu location to show links here."
+msgstr "Чтобы вывести здесь ссылки, назначьте меню области «Нижнее меню подвала»."
+
+#: footer.php:86 inc/appearance.php:284
+msgid "Back to top"
+msgstr "Наверх"
+
+#: inc/advertising.php:52
+msgid "Below the post content"
+msgstr "Под текстом записи"
+
+#: inc/advertising.php:50
+msgid "Below the post title"
+msgstr "Под заголовком записи"
+
+#: inc/appearance.php:200
+msgid "Black and white"
+msgstr "Чёрно-белые"
+
+#: footer.php:74 functions.php:28
+msgid "Bottom footer menu"
+msgstr "Нижнее меню подвала"
+
+#: sidebar-story.php:41
+msgid "Categories"
+msgstr "Рубрики"
+
+#: inc/appearance.php:146
+msgid "Choose or upload image"
+msgstr "Выбрать или загрузить изображение"
+
+#: template-parts/single-image.php:20
+msgid "Close image"
+msgstr "Закрыть изображение"
+
+#: template-parts/file-video.php:22
+msgid "Close video"
+msgstr "Закрыть видео"
+
+#: inc/appearance.php:199
+msgid "Color"
+msgstr "Цветные"
+
+#: comments.php:10
+msgid "Comments"
+msgstr "Комментарии"
+
+#: comments.php:33
+msgid "Comments are closed."
+msgstr "Комментарии закрыты."
+
+#: template-parts/story-meta.php:28
+msgid "Copy link"
+msgstr "Скопировать ссылку"
+
+#: template-parts/news-feed.php:42
+msgid "Could not load more news. Try again or use the page links."
+msgstr "Не удалось загрузить новости. Попробуйте снова или воспользуйтесь ссылками на страницы."
+
+#: inc/appearance.php:269
+msgid "Critical CSS"
+msgstr "Критический CSS"
+
+#: inc/appearance.php:277
+msgid "Critical CSS code"
+msgstr "Код критического CSS"
+
+#: inc/typography.php:50
+msgid "Current system font stack"
+msgstr "Системные шрифты"
+
+#: inc/appearance.php:190
+msgid "Dark"
+msgstr "Тёмный"
+
+#: header.php:63
+msgid "Dark mode"
+msgstr "Тёмный режим"
+
+#: inc/appearance.php:215
+msgid "Dark mode logo"
+msgstr "Логотип для тёмного режима"
+
+#: inc/advertising.php:70
+msgid "Days after publication"
+msgstr "Дней после публикации"
+
+#: template-parts/story-meta.php:38
+msgid "Decrease article text size"
+msgstr "Уменьшить размер текста статьи"
+
+#: inc/appearance.php:186
+msgid "Default color mode"
+msgstr "Цветовой режим по умолчанию"
+
+#: front-page.php:97
+msgid "Don’t miss"
+msgstr "Не пропустите"
+
+#: inc/typography.php:62
+msgid "Each pair lists the heading font first and the body font second. For articles in Ukrainian, choose a pair from the Ukrainian Cyrillic and Latin group."
+msgstr "Первый шрифт в паре используется для заголовков, второй — для основного текста. Для статей на украинском выбирайте пару из группы «Украинская кириллица и латиница»."
+
+#: template-parts/story-meta.php:29
+msgid "Email"
+msgstr "Электронная почта"
+
+#: inc/advertising.php:73
+msgid "Enter 0 to show the ad as soon as the post is published."
+msgstr "Укажите 0, чтобы показывать рекламу сразу после публикации."
+
+#: inc/appearance.php:79
+msgid "Enter CSS without style tags. The previous Critical CSS was kept."
+msgstr "Вставьте CSS без тегов style. Прежний код критического CSS сохранён."
+
+#: functions.php:117
+msgid "Feature on the homepage"
+msgstr "Сделать главной новостью"
+
+#: front-page.php:63
+msgid "Featured"
+msgstr "Главная новость"
+
+#: template-parts/single-image.php:19
+msgid "Featured image"
+msgstr "Изображение записи"
+
+#: functions.php:103 functions.php:196
+msgid "Featured story"
+msgstr "Главная новость"
+
+#: inc/typography.php:47
+msgid "Font pairing"
+msgstr "Пара шрифтов"
+
+#: functions.php:88
+#, php-format
+msgid "Footer column %d"
+msgstr "Колонка в подвале %d"
+
+#: inc/appearance.php:224
+msgid "Footer copyright text"
+msgstr "Текст копирайта в подвале"
+
+#: footer.php:55 functions.php:27
+msgid "Footer menu"
+msgstr "Меню в подвале"
+
+#: inc/appearance.php:237
+msgid "Footer text (right column)"
+msgstr "Текст в правой колонке подвала"
+
+#: inc/story-widgets.php:15
+msgid "From the archive"
+msgstr "Из архива"
+
+#: inc/appearance.php:217
+msgid "Header logo width (px)"
+msgstr "Ширина логотипа в шапке (px)"
+
+#: inc/sidebar-layout.php:32
+msgid "Hidden"
+msgstr "Скрыт"
+
+#: front-page.php:148 functions.php:559
+msgid "Home"
+msgstr "Главная"
+
+#: inc/appearance.php:205
+msgid "Homepage headlines"
+msgstr "Заголовки на главной"
+
+#: inc/appearance.php:196
+msgid "Homepage photos"
+msgstr "Фотографии на главной"
+
+#: front-page.php:81
+msgid "In brief"
+msgstr "Коротко"
+
+#: front-page.php:137
+msgid "In focus"
+msgstr "В фокусе"
+
+#: inc/story-widgets.php:13
+msgid "In this article"
+msgstr "В этой статье"
+
+#: template-parts/story-meta.php:39
+msgid "Increase article text size"
+msgstr "Увеличить размер текста статьи"
+
+#: inc/advertising.php:51
+msgid "Inside the post content"
+msgstr "Внутри текста записи"
+
+#: front-page.php:39 front-page.php:90 index.php:14 sidebar-story.php:32
+msgid "Latest news"
+msgstr "Последние новости"
+
+#: inc/typography.php:42
+msgid "Latin only"
+msgstr "Только латиница"
+
+#: comments.php:27
+msgid "Leave a comment"
+msgstr "Оставить комментарий"
+
+#: inc/appearance.php:232
+msgid "Leave blank to display the current year and site name."
+msgstr "Оставьте поле пустым, чтобы автоматически выводились текущий год и название сайта."
+
+#: inc/sidebar-layout.php:31
+msgid "Left"
+msgstr "Слева"
+
+#: inc/appearance.php:189
+msgid "Light"
+msgstr "Светлый"
+
+#: inc/appearance.php:214
+msgid "Light mode logo"
+msgstr "Логотип для светлого режима"
+
+#: inc/appearance.php:210
+msgid "Limit headlines to three lines with an ellipsis."
+msgstr "Ограничивать заголовки тремя строками с троеточием."
+
+#: template-parts/story-meta.php:33
+msgid "Link copied."
+msgstr "Ссылка скопирована."
+
+#: template-parts/story-meta.php:33
+msgid "Link selected. Copy it from the field above."
+msgstr "Ссылка выделена. Скопируйте её из поля выше."
+
+#: inc/appearance.php:274
+msgid "Load first-screen styles directly in the page HTML"
+msgstr "Загружать стили первого экрана прямо в HTML страницы"
+
+#: template-parts/news-feed.php:35
+msgid "Load more"
+msgstr "Загрузить больше"
+
+#: template-parts/news-feed.php:40
+msgid "Loading more news…"
+msgstr "Загружаем новости…"
+
+#: inc/appearance.php:240
+msgid "Manage menu locations"
+msgstr "Управление областями меню"
+
+#: header.php:54
+msgid "Menu"
+msgstr "Меню"
+
+#: front-page.php:116
+msgid "More headlines"
+msgstr "Другие заголовки"
+
+#: front-page.php:109
+msgid "More news"
+msgstr "Другие новости"
+
+#: inc/story-widgets.php:14
+msgid "More on this topic"
+msgstr "Больше по этой теме"
+
+#: inc/story-widgets.php:106
+msgid "More stories"
+msgstr "Другие статьи"
+
+#: template-parts/news-feed.php:7
+msgid "Newer stories"
+msgstr "Более новые статьи"
+
+#: template-parts/news-feed.php:31
+msgid "News pages"
+msgstr "Страницы новостей"
+
+#: index.php:26
+msgid "No stories found."
+msgstr "Статьи не найдены."
+
+#: front-page.php:146
+msgid "No stories to display."
+msgstr "Нет статей для отображения."
+
+#: inc/appearance.php:310
+#, php-format
+msgid "Number of stories for %s"
+msgstr "Число статей в виджете «%s»"
+
+#: front-page.php:42 template-parts/news-feed.php:8
+msgid "Older stories"
+msgstr "Более ранние статьи"
+
+#: functions.php:123
+msgid "One story can be featured at a time. It appears here once it is public and published. Without a featured story, the homepage leads with the latest story."
+msgstr "Главной может быть одна новость. Она появится на главной странице после открытой публикации. Если главная новость не выбрана, первой будет самая свежая."
+
+#: front-page.php:42 index.php:8
+msgid "Page not found"
+msgstr "Страница не найдена"
+
+#: inc/appearance.php:253
+msgid "Paste trusted HTML or scripts, such as a site counter. The code is added before the closing body tag on every public page."
+msgstr "Вставьте доверенный HTML или скрипт, например код счётчика. Код выводится перед закрывающим тегом body на каждой публичной странице."
+
+#: inc/appearance.php:249
+msgid "Paste trusted code to add before the closing head tag on every public page."
+msgstr "Вставьте доверенный код для вывода перед закрывающим тегом head на каждой публичной странице."
+
+#: functions.php:313
+msgid "Play YouTube video"
+msgstr "Воспроизвести видео с YouTube"
+
+#: template-parts/file-video.php:11
+msgid "Play video"
+msgstr "Воспроизвести видео"
+
+#: functions.php:313
+#, php-format
+msgid "Play video: %s"
+msgstr "Воспроизвести видео: %s"
+
+#: comments.php:28
+msgid "Post comment"
+msgstr "Отправить комментарий"
+
+#: functions.php:26 header.php:56
+msgid "Primary menu"
+msgstr "Основное меню"
+
+#: inc/appearance.php:109 style.css:2
+msgid "Ranked Magazine"
+msgstr "Ranked Magazine"
+
+#: inc/appearance.php:108 inc/appearance.php:165 inc/appearance.php:167
+msgid "Ranked Magazine settings"
+msgstr "Настройки Ranked Magazine"
+
+#: front-page.php:68
+msgid "Read the story"
+msgstr "Читать статью"
+
+#: template-parts/related-news.php:35
+msgid "Related news"
+msgstr "Новости по теме"
+
+#: inc/appearance.php:147
+msgid "Remove logo"
+msgstr "Удалить логотип"
+
+#: inc/sidebar-layout.php:30
+msgid "Right"
+msgstr "Справа"
+
+#: header.php:67 searchform.php:6 sidebar-story.php:27
+msgid "Search"
+msgstr "Поиск"
+
+#: index.php:5
+#, php-format
+msgid "Search results for “%s”"
+msgstr "Результаты поиска по запросу «%s»"
+
+#: searchform.php:3
+msgid "Search the site"
+msgstr "Поиск по сайту"
+
+#: footer.php:56
+msgid "Sections"
+msgstr "Разделы"
+
+#: template-parts/story-meta.php:22
+msgid "Share article"
+msgstr "Поделиться статьёй"
+
+#: template-parts/story-meta.php:27
+msgid "Share options"
+msgstr "Способы поделиться"
+
+#: template-parts/story-meta.php:26 template-parts/story-social.php:26 template-parts/story-social.php:27
+msgid "Share this article"
+msgstr "Поделиться статьёй"
+
+#: inc/advertising.php:64
+msgid "Show after paragraph"
+msgstr "Показывать после абзаца №"
+
+#: inc/appearance.php:289
+msgid "Show the Back to top button after scrolling down"
+msgstr "Показывать кнопку «Наверх» после прокрутки страницы"
+
+#: inc/sidebar-layout.php:21
+msgid "Sidebar layout"
+msgstr "Расположение боковой панели"
+
+#: inc/sidebar-layout.php:27
+msgid "Sidebar on pages"
+msgstr "Боковая панель на страницах"
+
+#: inc/sidebar-layout.php:26
+msgid "Sidebar on posts"
+msgstr "Боковая панель в записях"
+
+#: header.php:76
+msgid "Site menu"
+msgstr "Меню сайта"
+
+#: inc/appearance.php:248
+msgid "Site-wide HTML in <head>"
+msgstr "Общий HTML-код в <head>"
+
+#: inc/appearance.php:252
+msgid "Site-wide footer HTML"
+msgstr "Общий HTML-код в подвале"
+
+#: header.php:19
+msgid "Skip to content"
+msgstr "Перейти к содержимому"
+
+#: template-parts/news-feed.php:41
+#, php-format
+msgid "Stories loaded: %s"
+msgstr "Загружено новостей: %s"
+
+#: functions.php:75 inc/appearance.php:294 sidebar-story.php:13
+msgid "Story sidebar"
+msgstr "Боковая панель статьи"
+
+#: header.php:56 header.php:76
+#, php-format
+msgid "Submenu for %s"
+msgstr "Подменю для пункта «%s»"
+
+#: inc/advertising.php:67
+msgid "The ad is skipped if the post has fewer paragraphs."
+msgstr "Если в записи меньше абзацев, реклама не показывается."
+
+#: inc/appearance.php:279
+msgid "The editor starts with the theme’s CSS. Clear the field and save to restore it. The code is used only when Critical CSS is enabled."
+msgstr "В редакторе показан CSS темы. Чтобы восстановить его, очистите поле и сохраните настройки. Код применяется только при включённом критическом CSS."
+
+#: functions.php:121
+msgid "To feature this story, uncheck the current featured story and save it first."
+msgstr "Чтобы сделать эту запись главной, сначала снимите галочку у текущей главной новости и сохраните её."
+
+#: header.php:60
+msgid "Toggle light or dark mode"
+msgstr "Переключить светлый или тёмный режим"
+
+#: front-page.php:122
+msgid "Topics"
+msgstr "Темы"
+
+#: inc/typography.php:41
+msgid "Ukrainian Cyrillic and Latin"
+msgstr "Украинская кириллица и латиница"
+
+#: functions.php:203
+msgid "Untitled story"
+msgstr "Статья без заголовка"
+
+#: inc/appearance.php:230
+#, php-format
+msgid "Use %s to insert the current year."
+msgstr "Вставьте %s, чтобы автоматически выводился текущий год."
+
+#: inc/appearance.php:141
+msgid "Use this image"
+msgstr "Использовать изображение"
+
+#: inc/appearance.php:192
+msgid "Used for visitors who have not chosen a mode in their browser."
+msgstr "Применяется для посетителей, которые ещё не выбрали режим в браузере."
+
+#: template-parts/file-video.php:21
+msgid "Video player"
+msgstr "Видеоплеер"
+
+#: template-parts/single-image.php:15
+msgid "View featured image at full size"
+msgstr "Открыть изображение в полном размере"
+
+#: functions.php:90
+msgid "Widgets shown in the site footer."
+msgstr "Виджеты в подвале сайта."
+
+#: functions.php:77
+msgid "Widgets shown to the right of individual posts."
+msgstr "Виджеты справа от статьи."
+
+#: inc/appearance.php:156
+msgid "You do not have permission to edit theme settings."
+msgstr "У вас нет прав на изменение настроек темы."
+
+#: functions.php:328
+msgid "YouTube video"
+msgstr "Видео с YouTube"
+
+#: inc/appearance.php:314
+msgid "stories"
+msgstr "статей"
