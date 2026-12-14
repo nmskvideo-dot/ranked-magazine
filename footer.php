@@ -14,10 +14,9 @@ foreach ( array( 'dark', 'light' ) as $mode ) {
 		continue;
 	}
 
-	$footer_logo = wp_get_attachment_image(
+	$footer_logo = ranked_magazine_logo_image(
 		$logo_id,
 		'medium',
-		false,
 		array(
 			'class'   => 'magazine-footer-logo' . ( 'light' === $mode ? ' is-light' : '' ),
 			'alt'     => '',

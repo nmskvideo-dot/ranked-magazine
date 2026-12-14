@@ -89,6 +89,23 @@ function ranked_magazine_save_appearance( $input ) {
 	return $appearance;
 }
 
+function ranked_magazine_logo_image( $logo_id, $size, $attributes ) {
+	if ( ! $logo_id ) {
+		return '';
+	}
+
+	$original_png = 'image/png' === get_post_mime_type( $logo_id ) ? wp_get_original_image_url( $logo_id ) : false;
+	if ( $original_png ) {
+		// Some generated thumbnails introduce a matte into transparent logos.
+		$size                 = 'full';
+		$attributes['src']    = $original_png;
+		$attributes['srcset'] = $original_png;
+		unset( $attributes['sizes'] );
+	}
+
+	return wp_get_attachment_image( $logo_id, $size, false, $attributes );
+}
+
 function ranked_magazine_default_copyright() {
 	return '© ' . wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' );
 }

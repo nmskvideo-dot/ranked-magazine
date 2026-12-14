@@ -2,6 +2,10 @@
 
 User-facing changes to Ranked Magazine are listed here by version.
 
+## 0.1.46 · Unreleased
+
+- Preserved PNG logo transparency in the footer by using the original image.
+
 ## [0.1.45][release-0145] · 2026-12-14
 
 - Fixed WP SyntaxHighlighter in continuously loaded articles, including when the opening article has no code.

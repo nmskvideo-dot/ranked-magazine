@@ -15,6 +15,10 @@ Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScrip
 
 ## Changelog
 
+### 0.1.46
+
+- Preserved transparent PNG logos in the footer.
+
 ### 0.1.45
 
 - Fixed WP SyntaxHighlighter and text-size controls in articles loaded by continuous reading.

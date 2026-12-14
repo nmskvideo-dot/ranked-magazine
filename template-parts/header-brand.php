@@ -15,15 +15,7 @@ $logo_sizes = $compact
 		if ( $compact ) {
 			$attributes['loading'] = 'lazy';
 		}
-		$original_png = $logo_id && 'image/png' === get_post_mime_type( $logo_id ) ? wp_get_original_image_url( $logo_id ) : false;
-		if ( $original_png ) {
-			// Some generated thumbnails introduce a matte into transparent logos.
-			$size                 = 'full';
-			$attributes['src']    = $original_png;
-			$attributes['srcset'] = $original_png;
-			unset( $attributes['sizes'] );
-		}
-		$logo = $logo_id ? wp_get_attachment_image( $logo_id, $size, false, $attributes ) : '';
+		$logo = ranked_magazine_logo_image( $logo_id, $size, $attributes );
 		?>
 		<span data-brand-mode="<?php echo esc_attr( $mode ); ?>">
 			<?php if ( $logo ) : ?>
