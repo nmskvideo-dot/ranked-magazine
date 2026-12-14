@@ -15,20 +15,22 @@ Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScrip
 
 ## Updates
 
+See the [changelog](CHANGELOG.md) for changes by version and [GitHub Releases](https://github.com/nmskvideo-dot/ranked-magazine/releases) for installation packages.
+
 On WordPress 6.1 or later, the active theme checks this repository's latest stable GitHub release through the standard WordPress update screen. Install an available update under **Dashboard → Updates**, or select **Enable auto-updates** in the theme details under **Appearance → Themes**.
 
 The update installs into `wp-content/themes/ranked-magazine/`. Use the `ranked-magazine.zip` release asset for installation. GitHub's automatically generated source ZIP uses a different folder name.
 
 ### Publishing a release
 
-1. Bump `Version` in `style.css`, commit the change, and tag that commit with the matching version, such as `v0.1.43`.
+1. Bump `Version` in `style.css`, add the user-facing changes to `CHANGELOG.md`, and tag the commit with the matching version, such as `v0.1.43`.
 2. From the repository root, create the ZIP from that tag. The prefix puts every file under the existing WordPress theme directory.
 
    ```sh
    git archive --format=zip --prefix=ranked-magazine/ --output=../ranked-magazine.zip v0.1.43
    ```
 
-3. Create a GitHub release for that tag, attach `ranked-magazine.zip`, and publish it as the latest stable release.
+3. Create a GitHub release for that tag, copy that version's entry from `CHANGELOG.md` into the release notes, attach `ranked-magazine.zip`, and publish it as the latest stable release.
 
 ## Configuration
 
