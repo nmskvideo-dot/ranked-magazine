@@ -13,9 +13,29 @@ Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScrip
 3. In WordPress, open **Appearance → Themes** and activate **Ranked Magazine**. You can also zip the `ranked-magazine` directory and upload it through **Appearance → Themes → Add New → Upload Theme**.
 4. Publish a few posts with featured images to populate the homepage. To select a lead story, open a post and use its **Featured story** panel.
 
+## Changelog
+
+### 0.1.44
+
+- Added continuous reading with a choice of 20, 40, 60, 80, or 100 additional articles. The next story preloads near the end of long articles, and the browser address follows the story being read.
+- Moved each discussion to its own page, accessible from the article's comments button.
+- Added a compact header that appears when scrolling up. It keeps the full site name visible and switches to a menu button on mobile.
+- Refined mobile article controls. The date and reading time stack, social icons fit in one row, and the comments button spans the full width.
+
+### 0.1.43
+
+- Added WordPress update checks for stable GitHub releases and support for WordPress background updates.
+- Updates use a dedicated ZIP that installs into the existing `ranked-magazine` directory.
+
+### 0.1.42
+
+- First version published on GitHub. It includes the editorial homepage, news archives, light and dark modes, article reading tools, and Ukrainian and Russian translations.
+
+See [CHANGELOG.md](CHANGELOG.md) for the full history and version comparisons.
+
 ## Updates
 
-See the [changelog](CHANGELOG.md) for changes by version and [GitHub Releases](https://github.com/nmskvideo-dot/ranked-magazine/releases) for installation packages.
+Find installation packages on [GitHub Releases](https://github.com/nmskvideo-dot/ranked-magazine/releases).
 
 On WordPress 6.1 or later, the active theme checks this repository's latest stable GitHub release through the standard WordPress update screen. Install an available update under **Dashboard → Updates**, or select **Enable auto-updates** in the theme details under **Appearance → Themes**.
 
@@ -23,7 +43,7 @@ The update installs into `wp-content/themes/ranked-magazine/`. Use the `ranked-m
 
 ### Publishing a release
 
-1. Bump `Version` in `style.css`, add the user-facing changes to `CHANGELOG.md`, and tag the commit with the matching version, such as `v0.1.43`.
+1. Bump `Version` in `style.css`, record the changes in `CHANGELOG.md` and the README summary, and tag the commit with the matching version, such as `v0.1.43`.
 2. From the repository root, create the ZIP from that tag. The prefix puts every file under the existing WordPress theme directory.
 
    ```sh
