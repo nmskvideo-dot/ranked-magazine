@@ -6,42 +6,35 @@
   let index = sizes.indexOf(sizes.includes(saved) ? saved : 1);
   root.style.setProperty('--rm-article-font-scale', sizes[index]);
 
-  const updateTextControls = new Set();
-
-  function bindTextSize(article) {
-    const group = article.querySelector('.magazine-text-size');
-    if (!group) return;
-
-    const buttons = group.querySelectorAll('[data-font-step]');
-    const status = group.querySelector('[role="status"]');
-    function updateButtons() {
-      buttons[0].setAttribute('aria-disabled', String(index === 0));
-      buttons[1].setAttribute('aria-disabled', String(index === sizes.length - 1));
-    }
-
-    for (const button of buttons) {
-      button.addEventListener('click', () => {
-        if (button.getAttribute('aria-disabled') === 'true') return;
-        index += Number(button.dataset.fontStep);
-        root.style.setProperty('--rm-article-font-scale', sizes[index]);
-        updateTextControls.forEach((update) => update());
-        status.textContent = status.dataset.sizeMessage.replace('%s', Math.round(sizes[index] * 100) + '%');
-        try {
-          localStorage.setItem(storageKey, String(sizes[index]));
-        } catch {
-          // The control still applies to the current article.
-        }
-      });
-    }
-
-    updateTextControls.add(updateButtons);
-    updateButtons();
+  function updateTextSize(group) {
+    group.querySelector('[data-font-step="-1"]').setAttribute('aria-disabled', String(index === 0));
+    group.querySelector('[data-font-step="1"]').setAttribute('aria-disabled', String(index === sizes.length - 1));
     group.hidden = false;
   }
 
-  function bindShare(article) {
-    const share = article.querySelector('.magazine-story-share');
-    if (!share) return;
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.magazine-text-size [data-font-step]');
+    if (!button) return;
+    const next = index + Number(button.dataset.fontStep);
+    if (sizes[next] === undefined) return;
+
+    index = next;
+    root.style.setProperty('--rm-article-font-scale', sizes[index]);
+    document.querySelectorAll('.magazine-text-size').forEach(updateTextSize);
+    const status = button.closest('.magazine-text-size').querySelector('[role="status"]');
+    status.textContent = status.dataset.sizeMessage.replace('%s', Math.round(sizes[index] * 100) + '%');
+    try {
+      localStorage.setItem(storageKey, String(sizes[index]));
+    } catch {
+      // The current page can still change size when storage is unavailable.
+    }
+  });
+
+  const boundShares = new WeakSet();
+
+  function bindShare(share) {
+    if (boundShares.has(share)) return;
+    boundShares.add(share);
 
     const summary = share.querySelector('summary');
     const nativeShare = share.querySelector('[data-native-share]');
@@ -102,10 +95,14 @@
   }
 
   function bindStoryTools(article) {
-    bindTextSize(article);
-    bindShare(article);
+    article.querySelectorAll('.magazine-text-size').forEach(updateTextSize);
+    article.querySelectorAll('.magazine-story-share').forEach(bindShare);
   }
 
-  document.addEventListener('DOMContentLoaded', () => bindStoryTools(document), { once: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => bindStoryTools(document), { once: true });
+  } else {
+    bindStoryTools(document);
+  }
   document.addEventListener('ranked-magazine:article-added', (event) => bindStoryTools(event.detail));
 })();

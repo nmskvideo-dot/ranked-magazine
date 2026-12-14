@@ -61,7 +61,7 @@ function ranked_magazine_assets() {
 	}
 	if ( $continuous_reading ) {
 		wp_enqueue_script( 'ranked-magazine-file-video', get_theme_file_uri( 'assets/file-video.js' ), array(), $version, true );
-		wp_enqueue_script( 'ranked-magazine-continuous-reading', get_theme_file_uri( 'assets/continuous-reading.js' ), array(), $version, true );
+		wp_enqueue_script( 'ranked-magazine-continuous-reading', get_theme_file_uri( 'assets/continuous-reading.js' ), array( 'ranked-magazine-story-tools' ), $version, true );
 	}
 	if ( ranked_magazine_is_article_view() ) {
 		wp_enqueue_script( 'ranked-magazine-story-tools', get_theme_file_uri( 'assets/story-tools.js' ), array(), $version, true );

@@ -33,7 +33,18 @@
     const id = article?.dataset.continuousArticle;
     const heading = article?.querySelector('.magazine-article-header > h1');
     if (!heading || !id || seen.has(id)) throw new Error('Unexpected next article');
-    article.querySelectorAll('script').forEach((script) => script.remove());
+    for (const script of article.querySelectorAll('script')) {
+      if (script.type === 'syntaxhighlighter') {
+        const code = document.createElement('pre');
+        code.className = script.className;
+        code.title = script.title;
+        code.id = script.id;
+        code.textContent = script.textContent.replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g, '');
+        script.replaceWith(code);
+      } else {
+        script.remove();
+      }
+    }
 
     const title = document.createElement('h2');
     const link = document.createElement('a');

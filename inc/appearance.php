@@ -184,7 +184,10 @@ function ranked_magazine_appearance_page() {
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row"><label for="ranked-magazine-accent"><?php esc_html_e( 'Accent color', 'ranked-magazine' ); ?></label></th>
-					<td><input type="color" id="ranked-magazine-accent" name="ranked_magazine_appearance[accent]" value="<?php echo esc_attr( $appearance['accent'] ); ?>"></td>
+					<td>
+						<input type="text" id="ranked-magazine-accent" name="ranked_magazine_appearance[accent]" class="code" size="8" maxlength="7" pattern="#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})" placeholder="#e74c3c" value="<?php echo esc_attr( $appearance['accent'] ); ?>" spellcheck="false" autocapitalize="off">
+						<input type="color" id="ranked-magazine-accent-picker" value="<?php echo esc_attr( $appearance['accent'] ); ?>" aria-label="<?php esc_attr_e( 'Accent color', 'ranked-magazine' ); ?>" hidden>
+					</td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="ranked-magazine-default-mode"><?php esc_html_e( 'Default color mode', 'ranked-magazine' ); ?></label></th>

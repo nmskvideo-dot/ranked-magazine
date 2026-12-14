@@ -15,6 +15,11 @@ Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScrip
 
 ## Changelog
 
+### 0.1.45
+
+- Fixed WP SyntaxHighlighter and text-size controls in articles loaded by continuous reading.
+- Added a HEX input next to the accent color picker.
+
 ### 0.1.44
 
 - Added continuous reading with a choice of 20, 40, 60, 80, or 100 additional articles. The next story preloads near the end of long articles, and the browser address follows the story being read.

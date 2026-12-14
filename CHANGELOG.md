@@ -2,6 +2,14 @@
 
 User-facing changes to Ranked Magazine are listed here by version.
 
+## [0.1.45][release-0145] · 2026-12-14
+
+- Fixed WP SyntaxHighlighter in continuously loaded articles, including when the opening article has no code.
+- Fixed article text-size controls in continuously loaded articles and kept the controls in sync across the reading stream.
+- Added a directly editable HEX field next to the accent color picker in theme settings.
+
+[Compare 0.1.44 and 0.1.45][compare-0145].
+
 ## [0.1.44][release-0144] · 2026-12-14
 
 - Added an optional continuous reading mode with a limit of 20, 40, 60, 80, or 100 additional articles. It preloads the next article at about 80% of a long story, keeps the reader's scroll position, and updates the browser address as readers move between stories.
@@ -23,6 +31,8 @@ User-facing changes to Ranked Magazine are listed here by version.
 
 First version published in this repository. It includes the editorial homepage, archives with paginated and on-demand loading, light and dark modes, article reading tools, configurable sidebars, media previews, structured data, and Ukrainian and Russian translations.
 
+[release-0145]: https://github.com/nmskvideo-dot/ranked-magazine/releases/tag/v0.1.45
+[compare-0145]: https://github.com/nmskvideo-dot/ranked-magazine/compare/v0.1.44...v0.1.45
 [release-0144]: https://github.com/nmskvideo-dot/ranked-magazine/releases/tag/v0.1.44
 [compare-0144]: https://github.com/nmskvideo-dot/ranked-magazine/compare/v0.1.43...v0.1.44
 [release-0143]: https://github.com/nmskvideo-dot/ranked-magazine/releases/tag/v0.1.43

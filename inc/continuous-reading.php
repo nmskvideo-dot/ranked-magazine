@@ -41,6 +41,37 @@ function ranked_magazine_comment_discussion_link( $url, $comment ) {
 add_filter( 'get_comment_link', 'ranked_magazine_comment_discussion_link', 10, 2 );
 add_filter( 'comment_post_redirect', 'ranked_magazine_comment_discussion_link', 10, 2 );
 
+function ranked_magazine_reading_highlighter() {
+	global $wp_sh_setting_opt, $wp_sh_plugin_url;
+
+	// WP SyntaxHighlighter typically loads its footer scripts only when the opening post has code.
+	if (
+		! ranked_magazine_continuous_reading() || ! function_exists( 'wp_sh_load_scripts_by_shortcut' )
+		|| empty( $wp_sh_setting_opt['highlight_posts'] )
+	) {
+		return;
+	}
+
+	wp_sh_load_scripts_by_shortcut();
+	wp_enqueue_script( 'ranked-magazine-reading-highlighter', get_theme_file_uri( 'assets/reading-highlighter.js' ), array(), wp_get_theme()->get( 'Version' ), true );
+
+	// The 3.x engine loads brushes on demand. Provide the configured built-in brushes for later articles.
+	if ( '3.0' === ( $wp_sh_setting_opt['lib_version'] ?? '' ) && ! empty( $wp_sh_plugin_url ) ) {
+		$brushes = array();
+		foreach ( (array) get_option( 'wp_sh_brush_files', array() ) as $brush ) {
+			if ( 'true' !== ( $brush[3] ?? '' ) || ! preg_match( '/\AshBrush[A-Za-z0-9_-]+\.js\z/', $brush[0] ?? '' ) ) {
+				continue;
+			}
+			$url = trailingslashit( $wp_sh_plugin_url ) . 'syntaxhighlighter3/scripts/' . $brush[0];
+			foreach ( preg_split( '/\s+/', trim( $brush[1] ?? '' ), -1, PREG_SPLIT_NO_EMPTY ) as $alias ) {
+				$brushes[ $alias ] = $url;
+			}
+		}
+		wp_add_inline_script( 'ranked-magazine-reading-highlighter', 'window.rankedMagazineBrushes = ' . wp_json_encode( (object) $brushes, JSON_HEX_TAG ) . ';', 'before' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'ranked_magazine_reading_highlighter' );
+
 function ranked_magazine_next_reading_story( WP_Post $story ) {
 	global $wpdb;
 
