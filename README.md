@@ -19,6 +19,7 @@ Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScrip
 
 - Fixed WP SyntaxHighlighter and text-size controls in articles loaded by continuous reading.
 - Added a HEX input next to the accent color picker.
+- Preserved transparent PNG logos in both header layouts.
 
 ### 0.1.44
 

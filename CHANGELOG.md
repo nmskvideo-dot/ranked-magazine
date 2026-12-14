@@ -7,6 +7,7 @@ User-facing changes to Ranked Magazine are listed here by version.
 - Fixed WP SyntaxHighlighter in continuously loaded articles, including when the opening article has no code.
 - Fixed article text-size controls in continuously loaded articles and kept the controls in sync across the reading stream.
 - Added a directly editable HEX field next to the accent color picker in theme settings.
+- Preserved PNG logo transparency by using the original image in both header layouts.
 
 [Compare 0.1.44 and 0.1.45][compare-0145].
 
