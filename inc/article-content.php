@@ -102,6 +102,104 @@ if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
 	}
 
 	class Ranked_Magazine_Article_Images extends Ranked_Magazine_Article_Tags {
+		/**
+		 * Read the attachment ID from a legacy image link. Zero means an attachment link without a resolved ID.
+		 */
+		private function linked_attachment( $resolve_permalink = false ) {
+			$href = $this->get_attribute( 'href' );
+			$rel  = (string) $this->get_attribute( 'rel' );
+			if ( ! is_string( $href ) || '' === $href ) {
+				return null;
+			}
+
+			$parts  = wp_parse_url( $href );
+			$scheme = strtolower( $parts['scheme'] ?? '' );
+			if ( ! $parts || ! in_array( $scheme, array( '', 'http', 'https' ), true ) ) {
+				return null;
+			}
+			if ( preg_match( '/(?:^|\s)wp-att-([0-9]+)(?=\s|$)/i', $rel, $matches ) ) {
+				return (int) $matches[1];
+			}
+
+			$explicit = (bool) preg_match( '/(?:^|\s)attachment(?=\s|$)/i', $rel );
+			$host     = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+			$local    = empty( $parts['host'] ) || 0 === strcasecmp( $parts['host'], (string) $host );
+			if ( ! $local ) {
+				return $explicit ? 0 : null;
+			}
+
+			parse_str( $parts['query'] ?? '', $query );
+			$id = $query['attachment_id'] ?? '';
+			if ( is_string( $id ) && preg_match( '/\A[0-9]+\z/', $id ) ) {
+				return (int) $id;
+			}
+			if ( $explicit || preg_match( '~(?:^|/)attachment/[^/]+/?$~i', $parts['path'] ?? '' ) ) {
+				return (int) url_to_postid( $href );
+			}
+			if ( $resolve_permalink && ( ! empty( $parts['query'] ) || ! empty( $parts['path'] ) )
+				&& ! pathinfo( $parts['path'] ?? '', PATHINFO_EXTENSION )
+			) {
+				$id = url_to_postid( $href );
+				if ( $id && 'attachment' === get_post_type( $id ) ) {
+					return $id;
+				}
+			}
+			return null;
+		}
+
+		private function linked_image_file( $attachment_id ) {
+			if ( $attachment_id && 'attachment' === get_post_type( $attachment_id ) ) {
+				if ( ! wp_attachment_is_image( $attachment_id ) ) {
+					return '';
+				}
+				$url = wp_get_attachment_image_url( $attachment_id, 'full' );
+				if ( $url ) {
+					return $url;
+				}
+			}
+
+			// Imported posts can still have a usable image after their old attachment ID has been lost.
+			foreach ( array( 'data-src', 'data-lazy-src', 'src' ) as $attribute ) {
+				$url   = $this->get_attribute( $attribute );
+				$parts = is_string( $url ) ? wp_parse_url( $url ) : false;
+				if ( $parts && in_array( strtolower( $parts['scheme'] ?? '' ), array( '', 'http', 'https' ), true )
+					&& preg_match( '/\.(?:avif|apng|bmp|gif|heic|heif|ico|jpe?g|jfif|png|svgz?|tiff?|webp)$/i', $parts['path'] ?? '' )
+				) {
+					return $url;
+				}
+			}
+			return '';
+		}
+
+		public function link_to_image_files() {
+			$in_link = false;
+			while ( $this->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
+				if ( 'A' === $this->get_tag() ) {
+					$this->release_bookmark( 'attachment_link' );
+					$in_link = ! $this->is_tag_closer() && $this->set_bookmark( 'attachment_link' );
+					continue;
+				}
+				if ( ! $in_link || 'IMG' !== $this->get_tag() || $this->is_tag_closer() || ! $this->set_bookmark( 'attachment_image' ) ) {
+					continue;
+				}
+
+				$attachment_id = $this->seek( 'attachment_link' ) ? $this->linked_attachment( true ) : null;
+				$this->seek( 'attachment_image' );
+				$file = null !== $attachment_id ? $this->linked_image_file( $attachment_id ) : '';
+				if ( $file && $this->seek( 'attachment_link' ) ) {
+					$this->set_attribute( 'href', $file );
+					$this->set_attribute( 'data-magazine-attachment-image', true );
+					$in_link = false;
+				}
+				$this->seek( 'attachment_image' );
+				$this->release_bookmark( 'attachment_image' );
+				if ( ! $in_link ) {
+					$this->release_bookmark( 'attachment_link' );
+				}
+			}
+			return $this->get_updated_html();
+		}
+
 		public function without_featured_image( $content, $image_id, $full_url ) {
 			$urls     = array( $full_url, wp_get_attachment_url( $image_id ), wp_get_original_image_url( $image_id ) );
 			$metadata = wp_get_attachment_metadata( $image_id );
@@ -126,9 +224,20 @@ if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
 				}
 			}
 
-			$edits = array();
-			while ( $this->next_tag( 'IMG' ) ) {
-				$matches = $this->has_class( 'wp-image-' . $image_id ) || (string) $image_id === $this->get_attribute( 'data-attachment-id' );
+			$edits         = array();
+			$attachment_id = null;
+			while ( $this->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
+				if ( 'A' === $this->get_tag() ) {
+					$attachment_id = $this->is_tag_closer() ? null : $this->linked_attachment();
+				}
+				if ( 'IMG' !== $this->get_tag() || $this->is_tag_closer() ) {
+					continue;
+				}
+				$declared = $this->get_attribute( 'data-attachment-id' );
+				$matches  = $this->has_class( 'wp-image-' . $image_id ) || (string) $image_id === $declared;
+				if ( ! $matches && $image_id === $attachment_id && ! $declared ) {
+					$matches = ! preg_match( '/(?:^|\s)wp-image-[0-9]+(?=\s|$)/i', (string) $this->get_attribute( 'class' ) );
+				}
 				$sources = array( $this->get_attribute( 'src' ), $this->get_attribute( 'data-src' ), $this->get_attribute( 'data-lazy-src' ) );
 				foreach ( array( 'srcset', 'data-srcset', 'data-lazy-srcset' ) as $attribute ) {
 					$srcset = $this->get_attribute( $attribute );
@@ -170,11 +279,12 @@ if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
 			foreach ( array_reverse( $edits ) as $span ) {
 				$content = substr_replace( $content, $marker, $span->start, $span->length );
 			}
-			$needle  = preg_quote( $marker, '~' );
-			$attrs   = '(?:[^<>"\']++|"[^"]*"|\'[^\']*\')*';
-			$content = preg_replace( '~<picture\b' . $attrs . '>(?:\s|<source\b' . $attrs . '>)*' . $needle . '\s*</picture\s*>~i', $marker, $content ) ?? $content;
+			$needle = preg_quote( $marker, '~' );
+			$attrs  = '(?:[^<>"\']++|"[^"]*"|\'[^\']*\')*';
+			$sources = '(?:\s|<source\b' . $attrs . '>)*';
 			do {
-				$collapsed = preg_replace( '~<(a|p|figure|noscript)\b' . $attrs . '>\s*' . $needle . '\s*</\1\s*>~i', $marker, $content, -1, $count );
+				$content   = preg_replace( '~<picture\b' . $attrs . '>' . $sources . '(?:' . $needle . $sources . ')+</picture\s*>~i', $marker, $content ) ?? $content;
+				$collapsed = preg_replace( '~<(a|p|figure|noscript)\b' . $attrs . '>(?:\s*' . $needle . ')+\s*</\1\s*>~i', $marker, $content, -1, $count );
 				$content = $collapsed ?? $content;
 			} while ( $collapsed !== null && $count );
 

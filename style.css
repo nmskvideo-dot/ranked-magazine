@@ -12,6 +12,10 @@ Domain Path: /languages
 
 /* WordPress navigation and content styles. */
 
+.magazine-nav-slot .magazine-nav a {
+  text-transform: uppercase;
+}
+
 .magazine-nav-slot[data-header-state] {
   block-size: var(--rm-nav-slot-height);
 }

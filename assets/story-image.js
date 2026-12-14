@@ -23,7 +23,7 @@
       return null;
     }
     if (!['http:', 'https:'].includes(url.protocol)) return null;
-    if (!link.classList.contains('magazine-image-link') && !imagePath.test(url.pathname)) return null;
+    if (!link.classList.contains('magazine-image-link') && !link.hasAttribute('data-magazine-attachment-image') && !imagePath.test(url.pathname)) return null;
     return { url, preview };
   }
 
