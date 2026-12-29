@@ -5,9 +5,7 @@
   const fullImage = dialog.querySelector('img');
   const closeButton = dialog.querySelector('button');
   const fallback = dialog.querySelector('.magazine-lightbox-fallback');
-  const links = dialog.hasAttribute('data-linked-images')
-    ? '.magazine-content a[href]'
-    : '.magazine-image-link';
+  const links = '.magazine-content a[href]';
   const imagePath = /\.(?:avif|apng|bmp|gif|heic|heif|ico|jpe?g|jfif|png|svgz?|tiff?|webp)$/i;
   let trigger;
 

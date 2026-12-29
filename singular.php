@@ -67,7 +67,7 @@ $continuous_reading = ranked_magazine_continuous_reading();
 	</div>
 </main>
 <?php if ( ranked_magazine_article_lightbox_enabled() ) : ?>
-	<dialog class="magazine-lightbox" data-story-lightbox<?php if ( ranked_magazine_appearance()['linked_image_lightbox'] ) : ?> data-linked-images<?php endif; ?> aria-label="<?php esc_attr_e( 'Full-size image', 'ranked-magazine' ); ?>">
+	<dialog class="magazine-lightbox" data-story-lightbox aria-label="<?php esc_attr_e( 'Full-size image', 'ranked-magazine' ); ?>">
 		<button type="button" class="magazine-lightbox-close" aria-label="<?php esc_attr_e( 'Close image', 'ranked-magazine' ); ?>" autofocus>×</button>
 		<img alt="">
 		<a class="magazine-lightbox-fallback" target="_blank" rel="noopener" hidden><?php esc_html_e( 'Open original image', 'ranked-magazine' ); ?></a>

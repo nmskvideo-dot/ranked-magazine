@@ -9,7 +9,7 @@ User-facing changes to Ranked Magazine are listed here by version.
 - Preserved PNG logo transparency in the footer by using the original image.
 - Removed repeated post titles from the article HTML and lowered other article headings from H1 to H2.
 - Removed duplicate featured images from the post body while keeping captions and other photos.
-- Added an option to open images linked to image files in the article lightbox.
+- Images linked to image files now open in the lightbox by default, even without a featured image.
 - Replaced legacy image attachment-page links with file links and removed linked copies of the featured image.
 - Limited compact header logos to their intended size independently of full header logo styles.
 - Displayed header menu items in uppercase in both desktop and mobile navigation.

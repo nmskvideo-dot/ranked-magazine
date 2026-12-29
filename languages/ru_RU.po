@@ -601,12 +601,6 @@ msgstr "Дополнительные статьи"
 msgid "Show the featured image at full width above the text on posts, pages and custom post types"
 msgstr "Показывать изображение на всю ширину перед текстом в записях, на страницах и в пользовательских типах записей"
 
-msgid "Linked images"
-msgstr "Изображения со ссылками"
-
-msgid "Open links to image files in a lightbox"
-msgstr "Открывать ссылки на изображения в модальном окне"
-
 msgid "Full-size image"
 msgstr "Изображение в полном размере"
 

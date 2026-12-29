@@ -135,7 +135,7 @@ if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
 function ranked_magazine_the_article_content( $image_id = 0, $full_url = '' ) {
 	$ad = ranked_magazine_visible_ad( 'within_content' );
 	$insert_ad         = $ad && class_exists( 'Ranked_Magazine_Ad_Paragraphs' );
-	$normalize_content = ( is_singular( 'post' ) || $image_id ) && ! post_password_required() && class_exists( 'Ranked_Magazine_Article_Headings' );
+	$normalize_content = ranked_magazine_supports_featured_image_layout() && ! post_password_required() && class_exists( 'Ranked_Magazine_Article_Headings' );
 	if ( ! $insert_ad && ! $normalize_content ) {
 		the_content();
 		return;

@@ -20,7 +20,7 @@ Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScrip
 - Preserved transparent PNG logos in the footer.
 - Removed duplicate title headings and converted other H1 headings inside posts to H2.
 - Removed duplicate featured images from the post body without removing captions or other photos.
-- Added a lightbox option for images linked to image files.
+- Images linked to image files open in the lightbox by default on posts, pages and custom post types.
 - Redirected legacy image attachment links to their files and removed linked copies of featured images.
 - Kept compact header logos small when the full header has a custom logo size.
 - Displayed header menu items in uppercase.

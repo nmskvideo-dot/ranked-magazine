@@ -14,8 +14,8 @@ function ranked_magazine_supports_featured_image_layout() {
 }
 
 function ranked_magazine_article_lightbox_enabled() {
-	return ranked_magazine_supports_featured_image_layout() && ! post_password_required( get_queried_object_id() )
-		&& ( has_post_thumbnail( get_queried_object_id() ) || ranked_magazine_continuous_reading() || ranked_magazine_appearance()['linked_image_lightbox'] );
+	// Attachment links can be generated while rendering content, even without a cover.
+	return ranked_magazine_supports_featured_image_layout() && ! post_password_required( get_queried_object_id() );
 }
 
 if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
