@@ -171,6 +171,33 @@ if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
 			return '';
 		}
 
+		// A format conversion can leave the old file extension in saved post HTML.
+		private function refresh_converted_preview( $id, $full ) {
+			if ( ! $id || ! $this->has_class( 'wp-image-' . $id ) ) {
+				return;
+			}
+			$path = (string) wp_parse_url( $full, PHP_URL_PATH );
+			$stem = pathinfo( $path, PATHINFO_FILENAME );
+			$ext  = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
+			foreach ( array( 'src', 'data-src', 'data-lazy-src' ) as $attribute ) {
+				$url = $this->get_attribute( $attribute );
+				if ( ! is_string( $url ) || 0 === strpos( $url, 'data:' ) ) {
+					continue;
+				}
+				$old = (string) wp_parse_url( $url, PHP_URL_PATH );
+				if ( $ext === strtolower( pathinfo( $old, PATHINFO_EXTENSION ) )
+					|| ! preg_match( '~^' . preg_quote( $stem, '~' ) . '(?:-([0-9]+)x([0-9]+))?$~', pathinfo( $old, PATHINFO_FILENAME ), $size )
+				) {
+					continue;
+				}
+				$preview = isset( $size[1] ) ? wp_get_attachment_image_url( $id, array( (int) $size[1], (int) $size[2] ) ) : $full;
+				$this->set_attribute( $attribute, $preview && $preview !== $url ? $preview : $full );
+				$this->remove_attribute( 'srcset' );
+				$this->remove_attribute( 'data-srcset' );
+				$this->remove_attribute( 'data-lazy-srcset' );
+			}
+		}
+
 		public function link_to_image_files() {
 			$in_link = false;
 			while ( $this->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
@@ -191,7 +218,9 @@ if ( class_exists( 'WP_HTML_Tag_Processor' ) ) {
 					$this->set_attribute( 'data-magazine-attachment-image', true );
 					$in_link = false;
 				}
-				$this->seek( 'attachment_image' );
+				if ( $this->seek( 'attachment_image' ) && ! $in_link ) {
+					$this->refresh_converted_preview( $attachment_id, $file );
+				}
 				$this->release_bookmark( 'attachment_image' );
 				if ( ! $in_link ) {
 					$this->release_bookmark( 'attachment_link' );
