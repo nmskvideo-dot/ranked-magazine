@@ -107,6 +107,7 @@
       items.append(article);
       articles.push({ article, url: response.url, title });
       document.dispatchEvent(new CustomEvent('ranked-magazine:article-added', { detail: article }));
+      updateAddress();
 
       if (nextUrl) {
         next.href = nextUrl;
@@ -131,9 +132,10 @@
     while (index + 1 < articles.length && articles[index + 1].article.getBoundingClientRect().top <= readingLine) index++;
     if (index !== active) {
       active = index;
-      const { url, title } = articles[index];
+      const { article, url, title } = articles[index];
       window.history.replaceState(window.history.state, '', url);
       document.title = title;
+      document.dispatchEvent(new CustomEvent('ranked-magazine:article-changed', { detail: article }));
     }
   }
 
@@ -146,6 +148,7 @@
     return article.getBoundingClientRect().bottom <= window.innerHeight;
   }
 
+  window.addEventListener('resize', updateAddress);
   window.addEventListener('scroll', () => {
     if (updateScheduled) return;
     updateScheduled = true;
