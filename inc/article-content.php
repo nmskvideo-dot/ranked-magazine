@@ -5,8 +5,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
+function ranked_magazine_supports_featured_image_layout() {
+	if ( ranked_magazine_is_article_view() ) {
+		return true;
+	}
+	$type = is_singular() ? get_post_type_object( get_post_type( get_queried_object_id() ) ) : null;
+	return $type && ! $type->_builtin && is_post_type_viewable( $type );
+}
+
 function ranked_magazine_article_lightbox_enabled() {
-	return ranked_magazine_is_article_view() && ! post_password_required( get_queried_object_id() )
+	return ranked_magazine_supports_featured_image_layout() && ! post_password_required( get_queried_object_id() )
 		&& ( has_post_thumbnail( get_queried_object_id() ) || ranked_magazine_continuous_reading() || ranked_magazine_appearance()['linked_image_lightbox'] );
 }
 

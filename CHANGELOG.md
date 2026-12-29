@@ -4,8 +4,8 @@ User-facing changes to Ranked Magazine are listed here by version.
 
 ## 0.1.46 · Unreleased
 
+- Added a full-width featured image option for posts, pages and custom post types. The default layout still wraps text around the image.
 - Fixed broken article previews after image format conversions and retried missing previews using the linked original.
-
 - Preserved PNG logo transparency in the footer by using the original image.
 - Removed repeated post titles from the article HTML and lowered other article headings from H1 to H2.
 - Removed duplicate featured images from the post body while keeping captions and other photos.

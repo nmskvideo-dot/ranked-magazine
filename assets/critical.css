@@ -654,6 +654,11 @@ img{max-width:100%}
   width: min(42%, 320px);
   margin: 1.1em clamp(16px, 3vw, 28px) 12px 0;
 }
+.magazine-single-image--wide{
+  float: none;
+  width: 100%;
+  margin: 1.1em 0;
+}
 .magazine-image-link{
   display: block;
   cursor: zoom-in;

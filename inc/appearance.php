@@ -30,6 +30,7 @@ function ranked_magazine_sanitize_appearance( $input ) {
 		'scroll_top'           => in_array( $input['scroll_top'] ?? true, array( true, 1, '1' ), true ),
 		'continuous_reading'   => in_array( $input['continuous_reading'] ?? false, array( true, 1, '1' ), true ),
 		'continuous_reading_limit' => in_array( $reading_limit, RANKED_MAGAZINE_READING_LIMITS, true ) ? $reading_limit : 20,
+		'full_width_featured_image' => in_array( $input['full_width_featured_image'] ?? false, array( true, 1, '1' ), true ),
 		'linked_image_lightbox' => in_array( $input['linked_image_lightbox'] ?? false, array( true, 1, '1' ), true ),
 	);
 	$typography               = $input['typography'] ?? '';
@@ -312,6 +313,16 @@ function ranked_magazine_appearance_page() {
 							<input type="hidden" name="ranked_magazine_appearance[scroll_top]" value="0">
 							<input type="checkbox" name="ranked_magazine_appearance[scroll_top]" value="1" <?php checked( $appearance['scroll_top'] ); ?>>
 							<?php esc_html_e( 'Show the Back to top button after scrolling down', 'ranked-magazine' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="ranked-magazine-full-width-featured-image"><?php esc_html_e( 'Featured image', 'ranked-magazine' ); ?></label></th>
+					<td>
+						<input type="hidden" name="ranked_magazine_appearance[full_width_featured_image]" value="0">
+						<label>
+							<input type="checkbox" id="ranked-magazine-full-width-featured-image" name="ranked_magazine_appearance[full_width_featured_image]" value="1" <?php checked( $appearance['full_width_featured_image'] ); ?>>
+							<?php esc_html_e( 'Show the featured image at full width above the text on posts, pages and custom post types', 'ranked-magazine' ); ?>
 						</label>
 					</td>
 				</tr>

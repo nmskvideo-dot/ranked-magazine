@@ -2,6 +2,7 @@
 get_header();
 
 $article_view = ranked_magazine_is_article_view();
+$cover_layout = ranked_magazine_supports_featured_image_layout();
 $sidebar_position = $article_view ? ranked_magazine_sidebar_position() : null;
 $continuous_reading = ranked_magazine_continuous_reading();
 ?>
@@ -12,13 +13,19 @@ $continuous_reading = ranked_magazine_continuous_reading();
 				<?php
 				the_post();
 				$unlocked = ! post_password_required();
-				$image_id = $article_view && $unlocked ? get_post_thumbnail_id() : 0;
+				$image_id = $cover_layout && $unlocked ? get_post_thumbnail_id() : 0;
 				$full_url = $image_id ? wp_get_attachment_image_url( $image_id, 'full' ) : '';
+				$wide_cover = $full_url && ranked_magazine_appearance()['full_width_featured_image'];
+				$cover_sizes = '(max-width: 600px) calc(100vw - 32px), (max-width: 860px) 42vw, 320px';
+				if ( $wide_cover ) {
+					$cover_sizes = '(max-width: 760px) calc(100vw - 32px), (max-width: 860px) calc(100vw - 48px), ';
+					$cover_sizes .= ( ! $article_view || 'hidden' === $sidebar_position ) ? 'min(1352px, 100vw - 48px)' : 'min(1004px, 100vw - 396px)';
+				}
 				$preview  = $full_url ? wp_get_attachment_image(
 					$image_id,
-					'medium',
+					$wide_cover ? 'full' : 'medium',
 					false,
-					array( 'sizes' => '(max-width: 600px) calc(100vw - 32px), (max-width: 860px) 42vw, 320px' )
+					array( 'sizes' => $cover_sizes )
 				) : '';
 				?>
 				<article <?php post_class( 'magazine-article' ); ?><?php if ( $continuous_reading ) : ?> data-continuous-article="<?php echo esc_attr( get_the_ID() ); ?>"<?php endif; ?>>
@@ -27,14 +34,14 @@ $continuous_reading = ranked_magazine_continuous_reading();
 						<?php if ( $article_view ) { get_template_part( 'template-parts/story-meta' ); } ?>
 					</header>
 					<?php ranked_magazine_article_ad( 'below_title' ); ?>
-					<?php if ( ! $article_view && has_post_thumbnail() && $unlocked ) : ?>
+					<?php if ( ! $cover_layout && has_post_thumbnail() && $unlocked ) : ?>
 						<figure class="magazine-article-image"><?php the_post_thumbnail( 'large' ); ?></figure>
 					<?php endif; ?>
 					<div class="magazine-content<?php echo $article_view && $unlocked ? ' magazine-story-content' : ''; ?>">
 						<?php if ( $preview ) : ?>
-							<?php get_template_part( 'template-parts/single-image', null, array( 'preview' => $preview, 'full_url' => $full_url ) ); ?>
+							<?php get_template_part( 'template-parts/single-image', null, array( 'preview' => $preview, 'full_url' => $full_url, 'wide' => $wide_cover ) ); ?>
 						<?php endif; ?>
-						<?php ranked_magazine_the_article_content( $preview && is_singular( 'post' ) ? $image_id : 0, $full_url ); ?>
+						<?php ranked_magazine_the_article_content( $preview ? $image_id : 0, $full_url ); ?>
 						<?php wp_link_pages(); ?>
 					</div>
 					<?php ranked_magazine_article_ad( 'below_content' ); ?>
