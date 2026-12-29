@@ -2,7 +2,9 @@
 
 User-facing changes to Ranked Magazine are listed here by version.
 
-## 0.1.46 · Unreleased
+## 0.1.47 · 2026-12-29
+
+Includes the changes from the 0.1.46 development builds.
 
 - Keep the sidebar table of contents in sync with the current article while scrolling in either direction.
 - Added a full-width featured image option for posts, pages and custom post types. The default layout still wraps text around the image.

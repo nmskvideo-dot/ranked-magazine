@@ -15,7 +15,11 @@ Requires WordPress and PHP 7.4 or later. The theme ships with its CSS, JavaScrip
 
 ## Changelog
 
-### 0.1.46
+### 0.1.47
+
+- Synchronized the sidebar table of contents with the active article when scrolling in either direction.
+- Added a full-width featured image option for posts, pages and custom post types.
+- Restored article previews after image format conversions and added a fallback to the original image.
 
 - Preserved transparent PNG logos in the footer.
 - Removed duplicate title headings and converted other H1 headings inside posts to H2.
@@ -85,8 +89,8 @@ The footer can display the site description and a custom copyright line. Use `{y
 
 - The homepage groups recent stories into editorial sections. Older stories and archives offer numbered pagination and a **Load more** button.
 - Article pages include estimated reading time, resizable article text, social sharing, and related stories. The sidebar can build a table of contents from H2 and H3 headings when they are present.
-- Enable **Continuous reading** under **Appearance → Ranked Magazine** to load older articles as readers scroll. Choose a limit between 20 and 100 additional articles. The address follows the article being read, and each article links to its own discussion page.
-- YouTube embeds load the player when a reader clicks the preview. Uploaded videos can open in a modal player. Featured images can also be opened at full size.
+- Enable **Continuous reading** under **Appearance → Ranked Magazine** to load older articles as readers scroll. Choose a limit between 20 and 100 additional articles. The address and sidebar table of contents follow the article being read, and each article links to its own discussion page.
+- YouTube embeds load the player when a reader clicks the preview. Uploaded videos can open in a modal player. Featured images and images linked to image files open at full size in a lightbox. Enable the full-width featured image under **Appearance → Ranked Magazine** to display it above the text.
 - Individual posts include `NewsArticle` structured data. Video metadata is included as `VideoObject` when available. The theme uses existing WordPress image sizes.
 
 ## Caching and optimization
